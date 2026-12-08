@@ -1,0 +1,2687 @@
+<!doctype html>
+<html lang="en" class="theme-noir">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+        <meta name="theme-color" content="#0b0e12" />
+
+        <!-- ================= GOOGLE SEO & SEARCH CONSOLE METADATA ================= -->
+        <title>Prince Rams | Mapinye Prince Rammalo — Personal Website</title>
+        <meta
+            name="description"
+            content="Official personal website of Mapinye Prince Rammalo (Prince Rams). Explore my personal story, education at UCT, creative &amp; engineering projects, hobbies, interests, and contact information."
+        />
+        <meta
+            name="keywords"
+            content="Prince Rams, Mapinye Prince Rammalo, Personal Website, UCT, Electrical and Computer Engineering, Terrorbit, Cycling, Digital Art, Cape Town, Limpopo, South Africa"
+        />
+        <meta name="author" content="Mapinye Prince Rammalo" />
+        <meta name="robots" content="index, follow" />
+
+        <!-- Open Graph / Social Sharing Tags -->
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content="Prince Rams | Mapinye Prince Rammalo — Personal Website" />
+        <meta
+            property="og:description"
+            content="Welcome to my personal corner of the internet. Explore my story, education, projects, hobbies, interests, and ways to connect."
+        />
+        <!-- When the site is live, add the full web address of your logo so link previews show it:
+         <meta property="og:image" content="https://YOUR-SITE-ADDRESS/icons/icon-512.png"> -->
+
+        <!-- PASTE YOUR GOOGLE SEARCH CONSOLE VERIFICATION TAG BELOW THIS LINE -->
+        <!-- <meta name="google-site-verification" content="YOUR_VERIFICATION_CODE_HERE" /> -->
+
+        <!-- ================= WEBSITE ICON (favicon) & PHONE HOME-SCREEN ICON ================= -->
+        <link rel="icon" href="favicon.ico" sizes="48x48" />
+        <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32x32.png" />
+        <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16x16.png" />
+        <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
+        <link rel="manifest" href="site.webmanifest" />
+
+        <!-- Remembers the visitor's light/dark choice before the page paints (prevents a flash) -->
+        <script>
+            try {
+                if (localStorage.getItem("prince_rams_theme") === "ivory") {
+                    document.documentElement.className = "theme-ivory";
+                    document.querySelector('meta[name="theme-color"]').setAttribute("content", "#f6f4ef");
+                }
+            } catch (e) {}
+        </script>
+
+        <!-- Fonts: Cormorant Garamond (classic serif) + Plus Jakarta Sans (clean sans) -->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&amp;family=Plus+Jakarta+Sans:wght@300;400;500;600;700&amp;display=swap"
+            rel="stylesheet"
+        />
+
+        <!-- FontAwesome icons (6.7+ is needed for the Threads icon) -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+
+        <style>
+            /* =====================================================================
+           PRINCE RAMS — PERSONAL WEBSITE STYLES
+           1) Theme colours   2) Page layout   3) Components   4) Photo viewer
+           5) Phones & tablets   6) Accessibility
+           ===================================================================== */
+
+            /* ================= 1) THEME DESIGN TOKENS (VELVET NOIR & CLASSIC IVORY) ================= */
+            :root,
+            html.theme-noir {
+                --bg-primary: #0b0e12;
+                --bg-secondary: #13181f;
+                --bg-card: rgba(19, 24, 31, 0.88);
+                --bg-card-hover: rgba(26, 33, 43, 0.96);
+                --text-main: #f4f1ea;
+                --text-muted: #9aa8b6;
+                --border-hairline: rgba(165, 216, 255, 0.16);
+                --border-accent: rgba(34, 184, 207, 0.5);
+                --accent-cyan: #22b8cf;
+                --accent-green: #68a38b;
+                --accent-blue: #a5d8ff;
+                --shadow-classic: 0 20px 45px -15px rgba(0, 0, 0, 0.72);
+            }
+
+            html.theme-ivory {
+                --bg-primary: #f6f4ef;
+                --bg-secondary: #eae6dd;
+                --bg-card: rgba(255, 255, 255, 0.92);
+                --bg-card-hover: rgba(255, 255, 255, 1);
+                --text-main: #12161b;
+                --text-muted: #4e5d6c;
+                --border-hairline: rgba(18, 22, 27, 0.13);
+                --border-accent: rgba(34, 184, 207, 0.6);
+                --accent-cyan: #158597;
+                --accent-green: #487f68;
+                --accent-blue: #3b7197;
+                --shadow-classic: 0 18px 40px -15px rgba(18, 22, 27, 0.12);
+            }
+
+            /* ================= 2) PAGE LAYOUT ================= */
+            * {
+                box-sizing: border-box;
+            }
+
+            html {
+                -webkit-text-size-adjust: 100%;
+                text-size-adjust: 100%;
+            }
+
+            html.viewer-open {
+                overflow: hidden; /* freeze the page behind the photo pop-out */
+            }
+
+            body {
+                background-color: var(--bg-primary);
+                color: var(--text-main);
+                font-family: "Plus Jakarta Sans", sans-serif;
+                width: 100%;
+                min-height: 100vh;
+                min-height: 100dvh; /* real visible height on Android Chrome (URL bar aware) */
+                display: flex;
+                flex-direction: column;
+                overflow-x: hidden;
+                padding-left: env(safe-area-inset-left);
+                padding-right: env(safe-area-inset-right);
+                -webkit-tap-highlight-color: rgba(34, 184, 207, 0.18);
+                transition:
+                    background-color 0.4s ease,
+                    color 0.4s ease;
+            }
+
+            /* Subtle editorial background vignette (fixed, so it never stretches on long pages) */
+            .editorial-backdrop::before {
+                content: "";
+                position: fixed;
+                inset: 0;
+                z-index: -1;
+                pointer-events: none;
+                background-image:
+                    radial-gradient(circle at 12% 18%, rgba(34, 184, 207, 0.07) 0%, transparent 42%),
+                    radial-gradient(circle at 88% 82%, rgba(104, 163, 139, 0.07) 0%, transparent 42%),
+                    radial-gradient(circle at 50% 45%, rgba(165, 216, 255, 0.04) 0%, transparent 60%);
+            }
+
+            /* Default (phones, tablets, short windows): the whole page scrolls normally
+           and the header stays pinned to the top. */
+            .site-header {
+                position: sticky;
+                top: 0;
+                background-color: var(--bg-primary);
+                transition:
+                    transform 0.3s ease,
+                    background-color 0.4s ease;
+            }
+            @supports (background-color: color-mix(in srgb, red 50%, transparent)) {
+                .site-header {
+                    background-color: color-mix(in srgb, var(--bg-primary) 92%, transparent);
+                }
+            }
+            .site-header.is-hidden {
+                transform: translateY(-101%); /* slides away while reading, returns on scroll up */
+            }
+
+            main.tab-viewport {
+                flex: 1 0 auto;
+                overflow: visible;
+            }
+
+            /* Desktop / large tablet landscape: original "app" layout — header and footer stay
+           put and only the middle section scrolls. */
+            @media (min-width: 1024px) and (min-height: 700px) {
+                body {
+                    height: 100vh;
+                    height: 100dvh;
+                    overflow: hidden;
+                }
+                .site-header {
+                    position: relative;
+                }
+                main.tab-viewport {
+                    flex: 1 1 0%;
+                    min-height: 0;
+                    overflow-y: auto;
+                }
+            }
+
+            /* Smooth internal scrollbar for the tab viewport */
+            .tab-viewport::-webkit-scrollbar {
+                width: 6px;
+            }
+            .tab-viewport::-webkit-scrollbar-track {
+                background: transparent;
+            }
+            .tab-viewport::-webkit-scrollbar-thumb {
+                background: rgba(165, 216, 255, 0.25);
+                border-radius: 999px;
+            }
+            .tab-viewport::-webkit-scrollbar-thumb:hover {
+                background: var(--accent-cyan);
+            }
+
+            /* Click effect canvas */
+            #silkClickCanvas {
+                width: 100%;
+                height: 100%;
+            }
+
+            /* ================= 3) COMPONENTS ================= */
+
+            /* Classy editorial card with 3D tilt support */
+            .classy-card {
+                background: var(--bg-card);
+                backdrop-filter: blur(16px);
+                -webkit-backdrop-filter: blur(16px);
+                border: 1px solid var(--border-hairline);
+                box-shadow: var(--shadow-classic);
+                transition:
+                    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                    border-color 0.35s ease,
+                    box-shadow 0.35s ease,
+                    background-color 0.35s ease;
+                position: relative;
+                transform-style: preserve-3d;
+            }
+
+            @media (hover: hover) {
+                .classy-card:hover {
+                    background: var(--bg-card-hover);
+                    border-color: var(--border-accent);
+                }
+            }
+
+            /* Cards that open the pop-out (photos and stories) */
+            .js-viewable {
+                cursor: pointer;
+            }
+
+            /* Mouse-only 3D tilt (set by script on hover) */
+            .site-card.is-tilting {
+                transform: translate3d(var(--nx, 0px), var(--ny, 0px), 0) perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+            }
+
+            /* The portrait card keeps the small offset you gave it (desktop only) */
+            @media (min-width: 1024px) {
+                .portrait-nudge {
+                    --nx: 42px;
+                    --ny: 3px;
+                    transform: translate3d(42px, 3px, 0);
+                }
+            }
+
+            /* Card click pulse */
+            .card-pulse-active {
+                animation: classyCardWave 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            }
+
+            @keyframes classyCardWave {
+                0% {
+                    transform: scale(1);
+                }
+                35% {
+                    transform: scale(0.985);
+                    border-color: var(--accent-green);
+                    box-shadow: 0 0 28px rgba(104, 163, 139, 0.3);
+                }
+                75% {
+                    transform: scale(1.008);
+                    border-color: var(--accent-cyan);
+                }
+                100% {
+                    transform: scale(1);
+                }
+            }
+
+            /* Liquid silk buttons */
+            .classy-btn {
+                position: relative;
+                overflow: hidden;
+                transition:
+                    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                    box-shadow 0.28s ease,
+                    border-color 0.28s ease,
+                    background-color 0.28s ease;
+                z-index: 1;
+            }
+
+            .classy-btn::before {
+                content: "";
+                position: absolute;
+                top: 0;
+                left: -110%;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(90deg, transparent, rgba(165, 216, 255, 0.25), rgba(34, 184, 207, 0.2), transparent);
+                transition: left 0.55s ease;
+                z-index: -1;
+            }
+
+            @media (hover: hover) {
+                .classy-btn:hover::before {
+                    left: 110%;
+                }
+                .classy-btn:hover {
+                    box-shadow: 0 10px 26px -6px rgba(34, 184, 207, 0.38);
+                }
+            }
+
+            .classy-btn:active {
+                transform: translateY(1px) scale(0.96) !important;
+            }
+
+            /* Button click glow pulse */
+            .btn-spring-clicked {
+                animation: btnGlowPulse 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+            }
+
+            @keyframes btnGlowPulse {
+                0% {
+                    box-shadow: 0 0 0 0 rgba(34, 184, 207, 0.7);
+                }
+                70% {
+                    box-shadow: 0 0 0 10px rgba(165, 216, 255, 0);
+                }
+                100% {
+                    box-shadow: 0 0 0 0 rgba(165, 216, 255, 0);
+                }
+            }
+
+            /* Navigation tabs */
+            .nav-tab {
+                position: relative;
+                color: var(--text-muted);
+                transition: all 0.3s ease;
+            }
+
+            .nav-tab::after {
+                content: "";
+                position: absolute;
+                bottom: 2px;
+                left: 50%;
+                width: 0;
+                height: 2px;
+                background: linear-gradient(90deg, var(--accent-cyan), var(--accent-green), var(--accent-blue));
+                transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+                transform: translateX(-50%);
+                border-radius: 99px;
+            }
+
+            @media (hover: hover) {
+                .nav-tab:hover {
+                    color: var(--text-main);
+                    background-color: rgba(165, 216, 255, 0.05);
+                }
+            }
+
+            .nav-tab.active {
+                color: var(--text-main);
+                font-weight: 600;
+                background-color: rgba(34, 184, 207, 0.08);
+            }
+
+            .nav-tab.active::after {
+                width: 76%;
+            }
+
+            /* Round light/dark switch in the header */
+            .theme-toggle {
+                width: 2.5rem;
+                height: 2.5rem;
+                flex-shrink: 0;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 9999px;
+                border: 1px solid var(--border-hairline);
+                background: var(--bg-card);
+                color: var(--accent-blue);
+                transition:
+                    border-color 0.3s ease,
+                    color 0.3s ease,
+                    transform 0.3s ease;
+            }
+            @media (hover: hover) {
+                .theme-toggle:hover {
+                    border-color: var(--border-accent);
+                    color: var(--text-main);
+                }
+            }
+
+            /* Tab panel transitions */
+            .tab-section {
+                display: none;
+                opacity: 0;
+            }
+
+            .tab-section.active-tab {
+                display: block;
+                animation: classyTabFade 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            }
+
+            @keyframes classyTabFade {
+                0% {
+                    opacity: 0;
+                    transform: translateY(12px) scale(0.995);
+                }
+                100% {
+                    opacity: 1;
+                    transform: translateY(0) scale(1);
+                }
+            }
+
+            /* Button click ripple */
+            .silk-ripple {
+                position: absolute;
+                border-radius: 50%;
+                transform: scale(0);
+                animation: silkRippleAnim 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+                background: radial-gradient(circle, rgba(165, 216, 255, 0.5) 0%, rgba(34, 184, 207, 0.28) 60%, transparent 100%);
+                pointer-events: none;
+            }
+
+            @keyframes silkRippleAnim {
+                to {
+                    transform: scale(4.2);
+                    opacity: 0;
+                }
+            }
+
+            /* Contact cards (click to copy) */
+            .contact-card {
+                -webkit-user-select: none;
+                user-select: none;
+            }
+            .contact-card .open-link {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: 1.75rem;
+                height: 1.75rem;
+                margin: -0.4rem -0.4rem -0.4rem 0;
+                border-radius: 9999px;
+                opacity: 0.8;
+                transition:
+                    opacity 0.2s ease,
+                    background-color 0.2s ease;
+            }
+            @media (hover: hover) {
+                .contact-card .open-link:hover {
+                    opacity: 1;
+                    background-color: rgba(165, 216, 255, 0.14);
+                }
+            }
+            .contact-card .open-link[hidden] {
+                display: none !important; /* social links stay hidden until you replace YOUR_... */
+            }
+            .contact-card.is-copied {
+                border-color: var(--accent-green);
+            }
+
+            /* Small confirmation message */
+            .site-toast {
+                position: fixed;
+                left: 50%;
+                bottom: max(1.25rem, env(safe-area-inset-bottom));
+                z-index: 80;
+                display: flex;
+                align-items: center;
+                gap: 0.6rem;
+                max-width: min(92vw, 28rem);
+                padding: 0.7rem 1.1rem;
+                border-radius: 0.9rem;
+                font-size: 0.8rem;
+                color: var(--text-main);
+                background: var(--bg-card-hover);
+                border: 1px solid var(--border-accent);
+                box-shadow: var(--shadow-classic);
+                opacity: 0;
+                transform: translate(-50%, 12px);
+                pointer-events: none;
+                transition:
+                    opacity 0.3s ease,
+                    transform 0.3s ease;
+            }
+            .site-toast.is-visible {
+                opacity: 1;
+                transform: translate(-50%, 0);
+            }
+            .site-toast span {
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+
+            /* Light (Ivory) theme: use the darker accent colours defined above so text stays readable.
+           Only affects the Ivory theme — the dark design is unchanged. */
+            html.theme-ivory .text-lightBlue,
+            html.theme-ivory [class*="text-lightBlue/"] {
+                color: var(--accent-blue);
+            }
+            html.theme-ivory .text-calmGreen,
+            html.theme-ivory [class*="text-calmGreen/"] {
+                color: var(--accent-green);
+            }
+            html.theme-ivory .text-deepCyan,
+            html.theme-ivory [class*="text-deepCyan/"] {
+                color: var(--accent-cyan);
+            }
+
+            /* Ivory: the dark translucent panels/inputs become a soft light tint instead of muddy grey */
+            html.theme-ivory .bg-black\/20,
+            html.theme-ivory .bg-black\/25,
+            html.theme-ivory .bg-black\/30 {
+                background-color: rgba(18, 22, 27, 0.045);
+            }
+
+            /* ================= 4) PHOTO / STORY POP-OUT ================= */
+            .viewer {
+                position: fixed;
+                inset: 0;
+                z-index: 60;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: max(0.75rem, env(safe-area-inset-top)) max(0.75rem, env(safe-area-inset-right)) max(0.75rem, env(safe-area-inset-bottom))
+                    max(0.75rem, env(safe-area-inset-left));
+            }
+            .viewer[hidden],
+            .viewer [hidden] {
+                display: none !important;
+            }
+            .viewer-backdrop {
+                position: absolute;
+                inset: 0;
+                background: rgba(0, 0, 0, 0.8);
+                -webkit-backdrop-filter: blur(8px);
+                backdrop-filter: blur(8px);
+                animation: viewerFade 0.25s ease;
+            }
+            .viewer-panel {
+                position: relative;
+                display: flex;
+                flex-direction: column;
+                width: 100%;
+                max-width: 1100px;
+                max-height: 100%;
+                overflow: hidden;
+                border-radius: 1rem;
+                background: var(--bg-card-hover);
+                border: 1px solid var(--border-accent);
+                box-shadow: var(--shadow-classic);
+                animation: viewerIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+                outline: none;
+            }
+            .viewer-panel.is-text-only {
+                max-width: 32rem;
+            }
+            @keyframes viewerFade {
+                from {
+                    opacity: 0;
+                }
+                to {
+                    opacity: 1;
+                }
+            }
+            @keyframes viewerIn {
+                from {
+                    opacity: 0;
+                    transform: translateY(14px) scale(0.97);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0) scale(1);
+                }
+            }
+            .viewer-bar {
+                display: flex;
+                align-items: center;
+                gap: 0.75rem;
+                padding: 0.6rem 0.75rem 0.6rem 1.25rem;
+                border-bottom: 1px solid var(--border-hairline);
+                flex-shrink: 0;
+            }
+            .viewer-kicker {
+                font-size: 0.75rem;
+                letter-spacing: 0.1em;
+                text-transform: uppercase;
+                font-weight: 600;
+                color: var(--accent-green);
+            }
+            .viewer-dims {
+                font-size: 0.75rem;
+                color: var(--text-muted);
+                white-space: nowrap;
+            }
+            .viewer-actions {
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+                margin-left: auto;
+            }
+            .viewer-btn {
+                min-width: 2.5rem;
+                height: 2.5rem;
+                padding: 0 0.85rem;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 0.65rem;
+                font-size: 0.75rem;
+                font-weight: 600;
+                color: var(--text-main);
+                background: rgba(165, 216, 255, 0.08);
+                border: 1px solid var(--border-hairline);
+                transition:
+                    background-color 0.2s ease,
+                    border-color 0.2s ease;
+            }
+            .viewer-close {
+                padding: 0;
+                font-size: 1rem;
+            }
+            @media (hover: hover) {
+                .viewer-btn:hover {
+                    background: rgba(165, 216, 255, 0.16);
+                    border-color: var(--border-accent);
+                }
+            }
+            .viewer-stage {
+                flex: 0 1 auto;
+                min-height: 0;
+                overflow: auto;
+                padding: 0.75rem;
+                text-align: center;
+                background: rgba(0, 0, 0, 0.35);
+                overscroll-behavior: contain;
+            }
+            .viewer-img {
+                display: block;
+                margin: 0 auto;
+                width: auto;
+                height: auto;
+                max-width: 100%;
+                max-height: calc(100dvh - 15rem); /* "fit": the WHOLE photo, never cropped */
+                cursor: zoom-in;
+                border-radius: 0.5rem;
+            }
+            .viewer-stage.is-actual .viewer-img {
+                max-width: none;
+                max-height: none; /* "actual size": every pixel, scroll to explore */
+                cursor: zoom-out;
+            }
+            .viewer-stage.is-fit-only .viewer-img {
+                cursor: default;
+            }
+            .viewer-text {
+                flex-shrink: 0;
+                max-height: 9.5rem;
+                overflow-y: auto;
+                padding: 1rem 1.25rem 1.1rem;
+                overscroll-behavior: contain;
+            }
+            .viewer-panel.is-text-only .viewer-text {
+                max-height: none;
+                padding: 1.5rem;
+            }
+            .viewer-text h4 {
+                margin: 0;
+            }
+            .viewer-text .viewer-body p {
+                margin: 0.7rem 0 0;
+                font-size: 0.875rem;
+                line-height: 1.65;
+                color: var(--text-muted);
+            }
+
+            /* ================= 5) PHONES & TABLETS ================= */
+
+            /* Phones: tabs become one swipeable row, header is compact */
+            @media (max-width: 767.98px) {
+                .site-header {
+                    padding-top: 0.5rem;
+                    padding-bottom: 0.5rem;
+                }
+                .site-header > div {
+                    gap: 0.5rem;
+                }
+                .site-nav {
+                    flex-wrap: nowrap !important;
+                    justify-content: flex-start !important;
+                    overflow-x: auto;
+                    overscroll-behavior-x: contain;
+                    -webkit-overflow-scrolling: touch;
+                    scrollbar-width: none;
+                    width: calc(100% + 2rem);
+                    max-width: none;
+                    margin-left: -1rem;
+                    margin-right: -1rem;
+                    padding: 0.1rem 1rem 0.2rem;
+                }
+                .site-nav::-webkit-scrollbar {
+                    display: none;
+                }
+                .site-nav .nav-tab {
+                    flex: 0 0 auto;
+                    white-space: nowrap;
+                    min-height: 2.6rem;
+                    padding-left: 0.85rem;
+                    padding-right: 0.85rem;
+                }
+                /* 16px inputs stop mobile browsers zooming the page when you tap a field */
+                input,
+                textarea,
+                select {
+                    font-size: 16px !important;
+                }
+            }
+            @media (max-width: 479.98px) {
+                .brand-tagline {
+                    font-size: 9.5px;
+                    letter-spacing: 0.1em;
+                }
+            }
+
+            /* Touch screens: comfortable tap size for the section tabs */
+            @media (pointer: coarse) {
+                .nav-tab {
+                    min-height: 2.75rem;
+                }
+            }
+
+            /* Touch screens: lighter effects so scrolling stays smooth on Android */
+            @media (hover: none), (pointer: coarse) {
+                .classy-card {
+                    backdrop-filter: none;
+                    -webkit-backdrop-filter: none;
+                    transform-style: flat;
+                }
+            }
+
+            /* Short landscape screens (phones turned sideways): let the pop-out scroll */
+            @media (max-height: 520px) {
+                .viewer-panel {
+                    overflow-y: auto;
+                }
+                .viewer-bar {
+                    position: sticky;
+                    top: 0;
+                    z-index: 2;
+                    background: var(--bg-card-hover);
+                }
+                .viewer-stage {
+                    flex: 0 0 auto; /* don't shrink: the panel scrolls instead, so nothing overlaps the text */
+                    overflow: visible;
+                }
+                .viewer-img {
+                    max-height: none;
+                }
+                .viewer-text {
+                    max-height: none;
+                    overflow: visible;
+                }
+            }
+
+            /* ================= 6) ACCESSIBILITY ================= */
+            :focus-visible {
+                outline: 2px solid var(--accent-cyan);
+                outline-offset: 3px;
+                border-radius: 6px;
+            }
+            input:focus-visible,
+            textarea:focus-visible {
+                outline: none; /* these already show a coloured border on focus */
+            }
+
+            @media (prefers-reduced-motion: reduce) {
+                *,
+                *::before,
+                *::after {
+                    animation-duration: 0.01ms !important;
+                    animation-iteration-count: 1 !important;
+                    transition-duration: 0.01ms !important;
+                    scroll-behavior: auto !important;
+                }
+            }
+        </style>
+
+        <!-- Pre-built Tailwind styles: the page looks right instantly, even on slow phone connections -->
+        <link rel="stylesheet" href="css/tailwind.css" />
+
+        <!-- Tailwind CDN: only needed if you add NEW Tailwind classes in VS Code that are not in css/tailwind.css yet.
+         Once you are happy with the site you can delete these two <script> blocks. -->
+        <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+        <script>
+            tailwind.config = {
+                future: { hoverOnlyWhenSupported: true },
+                theme: {
+                    extend: {
+                        colors: {
+                            velvetBlack: "#0b0e12",
+                            matteCharcoal: "#13181f",
+                            elevatedSlate: "#1a212b",
+                            deepCyan: "#22b8cf",
+                            calmGreen: "#68a38b",
+                            lightBlue: "#a5d8ff",
+                            ivoryText: "#f4f1ea",
+                        },
+                        fontFamily: {
+                            serif: ['"Cormorant Garamond"', "Georgia", "serif"],
+                            sans: ['"Plus Jakarta Sans"', "sans-serif"],
+                        },
+                    },
+                },
+            };
+        </script>
+    </head>
+    <body class="editorial-backdrop">
+        <noscript>
+            <p style="padding: 1rem; text-align: center; color: #f4f1ea; background: #13181f">
+                This site uses JavaScript to switch between sections. Please enable it to explore.
+            </p>
+        </noscript>
+
+        <!-- Click effect canvas (drawn by the script when you tap or click) -->
+        <canvas id="silkClickCanvas" class="fixed inset-0 pointer-events-none z-50" aria-hidden="true"></canvas>
+
+        <!-- ================= HEADER, LOGO & 7-TAB NAVIGATION ================= -->
+        <header class="site-header w-full border-b border-[var(--border-hairline)] backdrop-blur-md px-4 sm:px-8 py-3.5 z-30">
+            <div class="max-w-7xl mx-auto flex flex-col xl:flex-row items-center justify-between gap-3.5">
+                <!-- Logo, name and light/dark switch -->
+                <div class="flex items-center justify-between xl:justify-start gap-4 w-full xl:w-auto">
+                    <div class="flex items-center space-x-3.5 min-w-0">
+                        <button
+                            type="button"
+                            onclick="switchTab('home', event)"
+                            aria-label="Go to the Home page"
+                            class="w-11 h-11 rounded-full border border-deepCyan/50 overflow-hidden cursor-pointer group shadow-inner shrink-0"
+                        >
+                            <img src="icons/logo-256.png" alt="Prince Rams logo" width="256" height="256" class="w-full h-full object-cover" />
+                        </button>
+                        <div class="min-w-0">
+                            <h1 class="font-serif text-2xl sm:text-3xl font-semibold tracking-wide text-[var(--text-main)] leading-none">
+                                Prince Rammalo
+                            </h1>
+                            <p class="brand-tagline text-[11px] tracking-widest uppercase text-calmGreen mt-1 font-medium">
+                                Mapinye Prince Rammalo • Personal Website
+                            </p>
+                        </div>
+                    </div>
+                    <button
+                        type="button"
+                        id="themeToggle"
+                        onclick="toggleTheme(event)"
+                        class="theme-toggle"
+                        aria-label="Switch between Noir Black and Classic Ivory theme"
+                        aria-pressed="false"
+                        title="Switch theme"
+                    >
+                        <i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i>
+                    </button>
+                </div>
+
+                <!-- 7-tab navigation: Home, About, Education, Project, Hobbies, Interests, Contact Info -->
+                <nav class="site-nav flex items-center flex-wrap justify-center gap-1 sm:gap-1.5" role="tablist" aria-label="Main sections">
+                    <button
+                        type="button"
+                        onclick="switchTab('home', event)"
+                        data-tab="home"
+                        id="navtab-home"
+                        role="tab"
+                        aria-controls="tab-home"
+                        aria-selected="true"
+                        class="nav-tab px-3 py-2 rounded-lg text-xs sm:text-sm tracking-wide flex items-center space-x-1.5 active"
+                    >
+                        <i class="fa-solid fa-house text-[11px] text-deepCyan/80" aria-hidden="true"></i>
+                        <span>Home</span>
+                    </button>
+                    <button
+                        type="button"
+                        onclick="switchTab('about', event)"
+                        data-tab="about"
+                        id="navtab-about"
+                        role="tab"
+                        aria-controls="tab-about"
+                        aria-selected="false"
+                        class="nav-tab px-3 py-2 rounded-lg text-xs sm:text-sm tracking-wide flex items-center space-x-1.5"
+                    >
+                        <i class="fa-regular fa-user text-[11px] text-calmGreen/80" aria-hidden="true"></i>
+                        <span>About</span>
+                    </button>
+                    <button
+                        type="button"
+                        onclick="switchTab('education', event)"
+                        data-tab="education"
+                        id="navtab-education"
+                        role="tab"
+                        aria-controls="tab-education"
+                        aria-selected="false"
+                        class="nav-tab px-3 py-2 rounded-lg text-xs sm:text-sm tracking-wide flex items-center space-x-1.5"
+                    >
+                        <i class="fa-solid fa-graduation-cap text-[11px] text-lightBlue/80" aria-hidden="true"></i>
+                        <span>Education</span>
+                    </button>
+                    <button
+                        type="button"
+                        onclick="switchTab('project', event)"
+                        data-tab="project"
+                        id="navtab-project"
+                        role="tab"
+                        aria-controls="tab-project"
+                        aria-selected="false"
+                        class="nav-tab px-3 py-2 rounded-lg text-xs sm:text-sm tracking-wide flex items-center space-x-1.5"
+                    >
+                        <i class="fa-solid fa-layer-group text-[11px] text-deepCyan/80" aria-hidden="true"></i>
+                        <span>Project</span>
+                    </button>
+                    <button
+                        type="button"
+                        onclick="switchTab('hobbies', event)"
+                        data-tab="hobbies"
+                        id="navtab-hobbies"
+                        role="tab"
+                        aria-controls="tab-hobbies"
+                        aria-selected="false"
+                        class="nav-tab px-3 py-2 rounded-lg text-xs sm:text-sm tracking-wide flex items-center space-x-1.5"
+                    >
+                        <i class="fa-solid fa-person-biking text-[11px] text-calmGreen/80" aria-hidden="true"></i>
+                        <span>Hobbies</span>
+                    </button>
+                    <button
+                        type="button"
+                        onclick="switchTab('interests', event)"
+                        data-tab="interests"
+                        id="navtab-interests"
+                        role="tab"
+                        aria-controls="tab-interests"
+                        aria-selected="false"
+                        class="nav-tab px-3 py-2 rounded-lg text-xs sm:text-sm tracking-wide flex items-center space-x-1.5"
+                    >
+                        <i class="fa-solid fa-compass text-[11px] text-lightBlue/80" aria-hidden="true"></i>
+                        <span>Interests</span>
+                    </button>
+                    <button
+                        type="button"
+                        onclick="switchTab('contact', event)"
+                        data-tab="contact"
+                        id="navtab-contact"
+                        role="tab"
+                        aria-controls="tab-contact"
+                        aria-selected="false"
+                        class="nav-tab px-3 py-2 rounded-lg text-xs sm:text-sm tracking-wide flex items-center space-x-1.5"
+                    >
+                        <i class="fa-regular fa-paper-plane text-[11px] text-deepCyan/80" aria-hidden="true"></i>
+                        <span>Contact Info</span>
+                    </button>
+                </nav>
+            </div>
+        </header>
+
+        <!-- ================= MAIN CONTENT: ONE SECTION SHOWN AT A TIME ================= -->
+        <main class="w-full max-w-7xl mx-auto px-4 sm:px-8 py-6 tab-viewport z-20" id="websiteStageRoot">
+            <!-- =====================================================================
+             TAB 1: HOME SECTION (PERSONAL WELCOME, PORTRAIT & QUICK HIGHLIGHTS)
+        ====================================================================== -->
+            <section aria-labelledby="navtab-home" class="tab-section space-y-6 active-tab" id="tab-home" role="tabpanel">
+                <div class="content-grid grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch md:grid-cols-2" id="grid-home">
+                    <!-- Editorial Personal Introduction (7 Columns) -->
+                    <div class="site-card lg:col-span-7 classy-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between md:col-span-2">
+                        <div class="space-y-4">
+                            <div
+                                class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-calmGreen/10 border border-calmGreen/30 text-calmGreen text-xs tracking-wider uppercase"
+                            >
+                                <span class="w-1.5 h-1.5 rounded-full bg-calmGreen"></span>
+                                <span>Welcome to My DIMENSION</span>
+                            </div>
+                            <h2
+                                class="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold leading-tight text-[var(--text-main)]"
+                                style="color: rgb(34, 184, 207)"
+                            >
+                                Hello, I’m <span class="italic font-normal text-lightBlue">Mapinye Prince Rammalo.</span>
+                            </h2>
+                            <p class="text-base sm:text-lg text-deepCyan font-serif italic">
+                                Also known as Prince Rams /Wildfire a digital artist, developer, and curious explorer currently in Cape Town pursuing
+                                my BSc (Eng) in Electrical and Computer Engineering at the University of Cape Town. I enjoy nature, chess and road and
+                                mountain biking.
+                            </p>
+                            <p
+                                class="text-sm sm:text-base text-[var(--text-muted)] leading-relaxed font-serif"
+                                style="font-style: normal; font-size: clamp(1rem, 4.4vw, 1.25rem)"
+                            >
+                                This is the digital space where the story of a young man on a journey to greatness lies. I am by nature, a curious
+                                person and I love to learn new things and pick up new skills along the way as I continue this journey of mine. I
+                                believe a person should not be too focused on one thing in life as we only live once and that thing should not become
+                                their entire personality. I am a vfx/cgi and video editing artist, graphic designer and photo editor. I am an
+                                Engineering student, and I also love nature and wildlife. I find joy and ecstacy when sketching on my tablet, playing
+                                chess and when cycling along the road with my friends, triggering adrenaline at it's highest level with the thrills.
+                                The complete statement says " A jack of all traits and a master of none, if often better than a master of one."
+                            </p>
+                        </div>
+                        <!-- Interactive Tab Shortcuts -->
+                        <div class="flex flex-wrap items-center gap-3 pt-6 mt-4 border-t border-[var(--border-hairline)]">
+                            <button
+                                class="classy-btn px-5 py-2.5 rounded-xl bg-deepCyan text-velvetBlack font-semibold text-xs sm:text-sm tracking-wide flex items-center space-x-2 shadow-md"
+                                onclick="switchTab('about', event)"
+                            >
+                                <span>Read My Story</span>
+                                <i class="fa-solid fa-arrow-right text-xs"></i>
+                            </button>
+                            <button
+                                class="classy-btn px-5 py-2.5 rounded-xl bg-transparent border border-calmGreen/50 text-calmGreen hover:bg-calmGreen/10 font-medium text-xs sm:text-sm tracking-wide flex items-center space-x-2"
+                                onclick="switchTab('project', event)"
+                            >
+                                <i class="fa-solid fa-layer-group text-xs"></i>
+                                <span>Explore Projects</span>
+                            </button>
+                            <button
+                                class="classy-btn px-5 py-2.5 rounded-xl bg-transparent border border-lightBlue/35 text-lightBlue hover:bg-lightBlue/10 font-medium text-xs sm:text-sm tracking-wide"
+                                onclick="switchTab('hobbies', event)"
+                            >
+                                <span>Hobbies &amp; Life</span>
+                            </button>
+                            <button
+                                class="classy-btn px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-[var(--text-main)] font-medium text-xs sm:text-sm tracking-wide"
+                                onclick="switchTab('contact', event)"
+                            >
+                                <span>Get in Touch</span>
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Classic Portrait Showcase (5 Columns) -->
+                    <div
+                        class="site-card classy-card rounded-2xl p-5 flex flex-col justify-between lg:col-span-4 js-viewable portrait-nudge"
+                        data-viewer-text="Cape Town &amp; Limpopo, South Africa"
+                        data-viewer-title="Prince Rams"
+                        role="button"
+                        tabindex="0"
+                    >
+                        <div class="relative w-full h-80 rounded-xl overflow-hidden bg-matteCharcoal border border-[var(--border-hairline)] group">
+                            <img
+                                alt="Portrait of Prince Rams in a patterned blazer"
+                                class="w-full h-full object-contain object-center transition-transform duration-700 group-hover:scale-105"
+                                decoding="async"
+                                fetchpriority="high"
+                                height="1421"
+                                src="images/portrait.jpg"
+                                width="1066"
+                            />
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                            <div class="absolute bottom-3 left-4 right-4 flex items-end justify-between text-white">
+                                <div>
+                                    <p class="font-serif italic text-xl text-lightBlue">Prince Rams</p>
+                                    <p class="text-xs text-slate-300">Cape Town &amp; Limpopo, South Africa</p>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-full bg-black/65 border border-calmGreen/45 text-calmGreen text-[11px]"
+                                    >Wildfire Arts</span
+                                >
+                            </div>
+                        </div>
+                        <div class="pt-4 flex items-center justify-between text-xs text-[var(--text-muted)]">
+                            <span><i class="fa-solid fa-quote-left text-deepCyan mr-1.5"></i>"Jack of all trades, driven by curiosity."</span>
+                            <span class="text-calmGreen font-medium">Personal Edition</span>
+                        </div>
+                    </div>
+                    <!-- Quick Highlight 1 - Creative Builder (4 Columns) -->
+                    <div class="site-card lg:col-span-4 classy-card rounded-2xl p-5 cursor-pointer js-viewable" role="button" tabindex="0">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-[11px] uppercase tracking-widest text-deepCyan font-semibold">01 • Creative Builder</span>
+                            <i class="fa-solid fa-wand-magic-sparkles text-deepCyan"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl font-semibold text-[var(--text-main)]">Art and Science</h3>
+                        <p class="text-xs sm:text-sm text-[var(--text-muted)] mt-1.5 leading-relaxed">
+                            Designing and building electronics project Building interactive mobile experiences like <em>Terrorbit</em>, sketching on
+                            my XPPen tablet, and crafting 2D/3D visual animations.
+                        </p>
+                    </div>
+                    <!-- Quick Highlight 2 - Cyclist & Explorer (4 Columns) -->
+                    <div class="site-card lg:col-span-4 classy-card rounded-2xl p-5 cursor-pointer js-viewable" role="button" tabindex="0">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-[11px] uppercase tracking-widest text-calmGreen font-semibold">02 • Cyclist &amp; Explorer</span>
+                            <i class="fa-solid fa-person-biking text-calmGreen"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl font-semibold text-[var(--text-main)]">Open Roads &amp; Wildlife</h3>
+                        <p class="text-xs sm:text-sm text-[var(--text-muted)] mt-1.5 leading-relaxed">
+                            Commuter and road cycling around Cape Town, tuning bike mechanics, and exploring nature reserves with binoculars. Mountain
+                            biking in the rough terrain of my village in Limpopo.
+                        </p>
+                    </div>
+                    <!-- Quick Highlight 3 - Storyteller & Leader (4 Columns) -->
+                    <div class="site-card lg:col-span-4 classy-card rounded-2xl p-5 cursor-pointer js-viewable" role="button" tabindex="0">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-[11px] uppercase tracking-widest text-lightBlue font-semibold">03 • Storyteller</span>
+                            <i class="fa-solid fa-feather-pointed text-lightBlue"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl font-semibold text-[var(--text-main)]">People &amp; Purpose</h3>
+                        <p class="text-xs sm:text-sm text-[var(--text-muted)] mt-1.5 leading-relaxed">
+                            Connecting effortlessly with people, collaborating on community teams, and combining technical problem-solving with
+                            creativity.
+                        </p>
+                    </div>
+                    <div
+                        class="site-card lg:col-span-4 classy-card rounded-2xl overflow-hidden flex flex-col justify-between cursor-pointer group js-viewable"
+                        role="button"
+                        tabindex="0"
+                    >
+                        <div>
+                            <div class="relative h-80 w-full bg-matteCharcoal overflow-hidden">
+                                <img
+                                    alt="Prince Rams in a white lab coat"
+                                    class="w-full h-full object-contain"
+                                    decoding="async"
+                                    height="1040"
+                                    loading="lazy"
+                                    src="images/home-biochemical-days.jpg"
+                                    width="780"
+                                />
+                            </div>
+                            <div class="p-5 space-y-2">
+                                <span class="text-[11px] uppercase tracking-widest text-calmGreen font-semibold">Lab times</span>
+                                <h3 class="font-serif text-2xl font-semibold text-[var(--text-main)]">Biochemical days</h3>
+                                <p class="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
+                                    The times when Chemistry, Anatomy and Physiology were my daily bread.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div
+                        class="site-card lg:col-span-4 classy-card rounded-2xl overflow-hidden flex flex-col justify-between cursor-pointer group js-viewable"
+                        role="button"
+                        tabindex="0"
+                    >
+                        <div>
+                            <div class="relative h-80 w-full bg-matteCharcoal overflow-hidden">
+                                <img
+                                    alt="Prince Rams at a table with a chessboard"
+                                    class="w-full h-full object-cover"
+                                    decoding="async"
+                                    height="3804"
+                                    loading="lazy"
+                                    src="images/home-three-steps-ahead.jpg"
+                                    width="2853"
+                                />
+                            </div>
+                            <div class="p-5 space-y-2">
+                                <span class="text-[11px] uppercase tracking-widest text-calmGreen font-semibold">3 steps Ahead</span>
+                                <h3 class="font-serif text-2xl font-semibold text-[var(--text-main)]">Three steps ahead of time</h3>
+                                <p class="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
+                                    Chess keeps the mind sharp and critical, but sometimes it is to just played to enjoy with friends.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div
+                        class="site-card lg:col-span-4 classy-card rounded-2xl overflow-hidden flex flex-col justify-between cursor-pointer group js-viewable"
+                        role="button"
+                        tabindex="0"
+                    >
+                        <div>
+                            <div class="relative h-80 w-full bg-matteCharcoal overflow-hidden">
+                                <img
+                                    alt="Prince Rams wearing headphones and glasses under blue neon light"
+                                    class="w-full h-full object-cover"
+                                    decoding="async"
+                                    height="4096"
+                                    loading="lazy"
+                                    src="images/home-blue-neon-light.jpg"
+                                    width="3072"
+                                />
+                            </div>
+                            <div class="p-5 space-y-2">
+                                <span class="text-[11px] uppercase tracking-widest text-calmGreen font-semibold">Game time</span>
+                                <h3 class="font-serif text-2xl font-semibold text-[var(--text-main)]">Washed in blue neon light</h3>
+                                <p class="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
+                                    Playing video games is a good way of connecting with the modern people of this age.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="site-card lg:col-span-12 classy-card rounded-2xl p-6 sm:p-8 text-center space-y-2 md:col-span-2">
+                        <i class="fa-solid fa-quote-left text-2xl text-deepCyan/60"></i>
+                        <p
+                            class="font-serif italic text-2xl sm:text-3xl text-[var(--text-main)] max-w-3xl mx-auto"
+                            style="font-size: clamp(1.35rem, 6vw, 1.75rem)"
+                        >
+                            "Jack of all traits and master of none, is often better than a master of one."
+                        </p>
+                        <p class="text-xs uppercase tracking-widest text-calmGreen pt-1">— Prince Rams</p>
+                    </div>
+                </div>
+            </section>
+            <!-- =====================================================================
+             TAB 2: ABOUT SECTION (PERSONAL STORY, ROOTS IN LIMPOPO & CAPE TOWN, VALUES)
+        ====================================================================== -->
+            <section aria-labelledby="navtab-about" class="tab-section space-y-6" id="tab-about" role="tabpanel">
+                <div class="content-grid grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch md:grid-cols-2" id="grid-about">
+                    <!-- Header Banner (12 Columns) -->
+                    <div
+                        class="site-card lg:col-span-12 classy-card rounded-2xl p-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4 md:col-span-2"
+                    >
+                        <div>
+                            <p class="text-xs uppercase tracking-widest text-calmGreen font-semibold">Chapter I • Personal Biography</p>
+                            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-[var(--text-main)] mt-1">About Mapinye Prince Rammalo</h2>
+                        </div>
+                        <p class="text-xs sm:text-sm font-serif italic text-lightBlue">
+                            "A jack of all trades and a master of none is oftentimes better than a master of one."
+                        </p>
+                    </div>
+                    <!-- Personal Background & Roots (7 Columns) -->
+                    <div
+                        class="site-card lg:col-span-7 classy-card rounded-2xl p-6 sm:p-8 space-y-4 cursor-pointer js-viewable md:col-span-2"
+                        role="button"
+                        tabindex="0"
+                    >
+                        <span class="text-xs uppercase tracking-widest text-deepCyan font-semibold">My Journey &amp; Roots</span>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-[var(--text-main)]">A little bit about Prince</h3>
+                        <p class="text-sm sm:text-base text-[var(--text-muted)] leading-relaxed">
+                            Growing up in Limpopo, between villages and suburbs shaped my grounded outlook on life, my love for open landscapes,
+                            and my appreciation for community. Today I carry those roots with me as I explore everything from visual arts and
+                            engineering to coastal cycling and hands-on building.
+                        </p>
+                        <p class="text-sm sm:text-base text-[var(--text-muted)] leading-relaxed">
+                            Outside of any classroom or lab, I am someone who thrives on variety and adapt to surroundings quickly. Whether I am
+                            sketching characters on my graphics tablet at night, sharing a weekend braai and a game of chess with close friends, or
+                            spotting wildlife in a nature reserve, I believe in living a well-rounded, curious, and authentic life.
+                        </p>
+                    </div>
+                    <!-- Personal Values (5 Columns) -->
+                    <div class="site-card lg:col-span-5 classy-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between space-y-4 md:col-span-2">
+                        <div class="space-y-3.5">
+                            <span class="text-xs uppercase tracking-widest text-calmGreen font-semibold">Personal Philosophy</span>
+                            <h3 class="font-serif text-2xl font-semibold text-[var(--text-main)]">What Defines Me</h3>
+                            <div class="space-y-3 pt-1">
+                                <div class="p-3.5 rounded-xl bg-black/20 border border-[var(--border-hairline)]">
+                                    <h4 class="font-serif text-lg font-semibold text-deepCyan">Persistence &amp; Determination</h4>
+                                    <p class="text-xs text-[var(--text-muted)] mt-0.5">
+                                        Staying patient, composed, and resilient when mastering a new craft or working through complex challenges.
+                                    </p>
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-black/20 border border-[var(--border-hairline)]">
+                                    <h4 class="font-serif text-lg font-semibold text-calmGreen">Collaboration &amp; Warmth</h4>
+                                    <p class="text-xs text-[var(--text-muted)] mt-0.5">
+                                        Getting along effortlessly with people from every background and bringing positive energy to every team.
+                                    </p>
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-black/20 border border-[var(--border-hairline)]">
+                                    <h4 class="font-serif text-lg font-semibold text-lightBlue">Relentless Curiosity</h4>
+                                    <p class="text-xs text-[var(--text-muted)] mt-0.5">
+                                        Never limiting myself to a single box—bridging visual storytelling, nature, and hands-on creation.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Quote Banner (12 Columns) -->
+                    <div class="site-card lg:col-span-12 classy-card rounded-2xl p-6 sm:p-8 text-center space-y-2 md:col-span-2">
+                        <i class="fa-solid fa-quote-left text-2xl text-deepCyan/60"></i>
+                        <p class="font-serif italic text-2xl sm:text-3xl text-[var(--text-main)] max-w-3xl mx-auto">
+                            "Collect meaningful moments, build things that inspire, and never lose the wonder for how the world works."
+                        </p>
+                        <p class="text-xs uppercase tracking-widest text-calmGreen pt-1">— Mapinye Prince Rammalo</p>
+                    </div>
+                </div>
+            </section>
+            <!-- =====================================================================
+             TAB 3: EDUCATION SECTION (DEDICATED ACADEMIC & LEADERSHIP JOURNEY)
+        ====================================================================== -->
+            <section aria-labelledby="navtab-education" class="tab-section space-y-6" id="tab-education" role="tabpanel">
+                <div class="content-grid grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch md:grid-cols-2" id="grid-education">
+                    <!-- Header Banner (12 Columns) -->
+                    <div
+                        class="site-card lg:col-span-12 classy-card rounded-2xl p-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4 md:col-span-2"
+                    >
+                        <div>
+                            <p class="text-xs uppercase tracking-widest text-lightBlue font-semibold">
+                                Chapter II • Academic Journey &amp; Student Leadership
+                            </p>
+                            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-[var(--text-main)] mt-1">Education &amp; Leadership</h2>
+                        </div>
+                        <span class="text-xs text-calmGreen font-serif italic">Where technical discipline meets community leadership</span>
+                    </div>
+                    <!-- UCT Card (6 Columns) -->
+                    <div
+                        class="site-card lg:col-span-6 classy-card rounded-2xl overflow-hidden flex flex-col justify-between cursor-pointer group js-viewable"
+                        role="button"
+                        tabindex="0"
+                    >
+                        <div>
+                            <div class="relative h-48 w-full bg-matteCharcoal overflow-hidden">
+                                <img
+                                    alt="Logic circuit schematic from engineering coursework"
+                                    class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                                    decoding="async"
+                                    height="672"
+                                    loading="lazy"
+                                    src="images/education-uct.png"
+                                    width="1337"
+                                />
+                                <span
+                                    class="absolute top-3 left-3 px-3 py-1 rounded-full bg-black/75 border border-deepCyan/40 text-deepCyan text-[11px] font-medium"
+                                    >2025 — Present</span
+                                >
+                            </div>
+                            <div class="p-6 space-y-3">
+                                <div class="flex items-center justify-between text-xs text-deepCyan font-semibold uppercase tracking-wider">
+                                    <span>University of Cape Town (UCT)</span>
+                                    <span>Cape Town</span>
+                                </div>
+                                <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-[var(--text-main)]">
+                                    BSc in Engineering (Electrical &amp; Computer Engineering)
+                                </h3>
+                                <p class="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
+                                    Pursuing my undergraduate engineering degree at UCT with deep interest in health from my previous university
+                                    experiences, leading to a developed interest in Biomedical Engineering, while actively contributing to student
+                                    governance and hands-on engineering societies:
+                                </p>
+                                <div class="space-y-2 pt-1">
+                                    <div class="p-3 rounded-xl bg-black/20 border border-[var(--border-hairline)] flex items-start space-x-3">
+                                        <i class="fa-solid fa-microchip text-deepCyan mt-1"></i>
+                                        <div>
+                                            <p class="text-xs font-semibold text-lightBlue">Secretary • IEEE UCT Student Branch</p>
+                                            <p class="text-xs text-[var(--text-muted)]">
+                                                Coordinating executive communications, technical workshops, and student outreach events.
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="p-3 rounded-xl bg-black/20 border border-[var(--border-hairline)] flex items-start space-x-3">
+                                        <i class="fa-solid fa-bolt text-calmGreen mt-1"></i>
+                                        <div>
+                                            <p class="text-xs font-semibold text-calmGreen">Formula Student Africa • UCT EV Team Contributor</p>
+                                            <p class="text-xs text-[var(--text-muted)]">
+                                                Collaborating on electric vehicle high-voltage powertrain systems, accumulator architecture, and
+                                                tractive safety.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Mameriri High School Card (6 Columns) -->
+                    <div
+                        class="site-card lg:col-span-6 classy-card rounded-2xl overflow-hidden flex flex-col justify-between cursor-pointer group js-viewable"
+                        role="button"
+                        tabindex="0"
+                    >
+                        <div>
+                            <div class="relative h-48 w-full bg-matteCharcoal overflow-hidden">
+                                <img
+                                    alt="Group photo of learners in school uniform at Mameriri High School"
+                                    class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                                    decoding="async"
+                                    height="960"
+                                    loading="lazy"
+                                    src="images/education-mameriri-high-school.jpg"
+                                    width="1280"
+                                />
+                                <span
+                                    class="absolute top-3 left-3 px-3 py-1 rounded-full bg-black/75 border border-calmGreen/40 text-calmGreen text-[11px] font-medium"
+                                    >Class of 2024</span
+                                >
+                            </div>
+                            <div class="p-6 space-y-3">
+                                <div class="flex items-center justify-between text-xs text-calmGreen font-semibold uppercase tracking-wider">
+                                    <span>Mameriri High School</span>
+                                    <span>Limpopo</span>
+                                </div>
+                                <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-[var(--text-main)]">
+                                    National Senior Certificate (Matric) &amp; Student Governance
+                                </h3>
+                                <p class="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
+                                    Graduated in the Class of 2024 with a strong foundation in mathematics, physical sciences, and servant leadership:
+                                </p>
+                                <div class="space-y-2 pt-1">
+                                    <div class="p-3 rounded-xl bg-black/20 border border-[var(--border-hairline)] flex items-start space-x-3">
+                                        <i class="fa-solid fa-award text-lightBlue mt-1"></i>
+                                        <div>
+                                            <p class="text-xs font-semibold text-lightBlue">Top Achiever in Class</p>
+                                            <p class="text-xs text-[var(--text-muted)]">
+                                                Consistent academic excellence and dedication across STEM subjects.
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="p-3 rounded-xl bg-black/20 border border-[var(--border-hairline)] flex items-start space-x-3">
+                                        <i class="fa-solid fa-users text-calmGreen mt-1"></i>
+                                        <div>
+                                            <p class="text-xs font-semibold text-calmGreen">Secretary • Representative Council of Learners (RCL)</p>
+                                            <p class="text-xs text-[var(--text-muted)]">
+                                                Represented the student body, organized school-wide initiatives, and supported learner well-being.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- =====================================================================
+             TAB 4: PROJECT SECTION (TERRORBIT, 2D/3D MOTION ART, ELECTRONICS)
+        ====================================================================== -->
+            <section aria-labelledby="navtab-project" class="tab-section space-y-6" id="tab-project" role="tabpanel">
+                <div class="content-grid grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch md:grid-cols-2" id="grid-projects">
+                    <!-- (12 Columns) -->
+                    <div
+                        class="site-card lg:col-span-12 classy-card rounded-2xl p-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4 md:col-span-2"
+                    >
+                        <div>
+                            <p class="text-xs uppercase tracking-widest text-deepCyan font-semibold">
+                                Chapter III • Creative, Software &amp; Hardware Builds
+                            </p>
+                            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-[var(--text-main)] mt-1">Featured Projects</h2>
+                        </div>
+                        <p class="text-xs sm:text-sm text-[var(--text-muted)]">
+                            A blend of mobile app development, 2D and 3D visual art, and hands-on electronic prototyping.
+                        </p>
+                    </div>
+                    <!-- Project 1: Terrorbit Android App (4 Columns) -->
+                    <div
+                        class="site-card lg:col-span-4 classy-card rounded-2xl overflow-hidden flex flex-col justify-between cursor-pointer group js-viewable"
+                        role="button"
+                        tabindex="0"
+                    >
+                        <div>
+                            <div class="relative h-80 w-full bg-matteCharcoal overflow-hidden">
+                                <img
+                                    alt="Terrorbit app screen designs"
+                                    class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                                    decoding="async"
+                                    height="812"
+                                    loading="lazy"
+                                    src="images/project-terrorbit.png"
+                                    width="645"
+                                />
+                                <span
+                                    class="absolute top-3 left-3 px-3 py-1 rounded-full bg-black/75 border border-deepCyan/40 text-deepCyan text-[11px] font-medium"
+                                    >Android Studio App</span
+                                >
+                            </div>
+                            <div class="p-5 space-y-2">
+                                <h3 class="font-serif text-2xl font-semibold text-[var(--text-main)] group-hover:text-deepCyan transition-colors">
+                                    Terrorbit: Live &amp; Interactive Wallpaper Engine
+                                </h3>
+                                <p class="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
+                                    A custom Android Studio mobile application built to organize and apply still artwork, seamless live video loops,
+                                    and interactive HTML/JS wallpapers on mobile devices. Built with a little bit of Java, and a lot of assistance
+                                    from the Google Argon model with xmls and frameworks.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-5 pb-4 pt-2 border-t border-[var(--border-hairline)] flex items-center justify-between text-xs text-deepCyan">
+                            <span>Android Studio • HTML/CSS/JS • UI/Java</span>
+                            <i class="fa-solid fa-expand"></i>
+                        </div>
+                    </div>
+                    <!-- Project 2: 2D/3D Motion & Vector Art (4 Columns) -->
+                    <div
+                        class="site-card lg:col-span-4 classy-card rounded-2xl overflow-hidden flex flex-col justify-between cursor-pointer group js-viewable"
+                        role="button"
+                        tabindex="0"
+                    >
+                        <div>
+                            <div class="relative h-80 w-full bg-matteCharcoal overflow-hidden">
+                                <img
+                                    alt="Glowing orange Terrorbit bull-horn logo rendered in 3D on dark rock"
+                                    class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                                    decoding="async"
+                                    height="1645"
+                                    loading="lazy"
+                                    src="images/project-wildfire-arts.jpg"
+                                    width="1440"
+                                />
+                                <span
+                                    class="absolute top-3 left-3 px-3 py-1 rounded-full bg-black/75 border border-calmGreen/40 text-calmGreen text-[11px] font-medium"
+                                    >Wildfire Arts</span
+                                >
+                            </div>
+                            <div class="p-5 space-y-2">
+                                <h3 class="font-serif text-2xl font-semibold text-[var(--text-main)] group-hover:text-calmGreen transition-colors">
+                                    2D and 3D &amp; Art Workflows
+                                </h3>
+                                <p class="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
+                                    Original digital illustrations, intricate SVG vector paths, and 3D graphics of my Terrorbit app logo crafted
+                                    across Adobe Illustrator, and Blender 3D.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-5 pb-4 pt-2 border-t border-[var(--border-hairline)] flex items-center justify-between text-xs text-calmGreen">
+                            <span>Adobe Illustrator • Blender</span>
+                            <i class="fa-solid fa-expand"></i>
+                        </div>
+                    </div>
+                    <!-- Project 3: Hands-On Electronic Prototyping (4 Columns) -->
+                    <div
+                        class="site-card lg:col-span-4 classy-card rounded-2xl overflow-hidden flex flex-col justify-between cursor-pointer group js-viewable"
+                        role="button"
+                        tabindex="0"
+                    >
+                        <div>
+                            <div class="relative h-64 w-full bg-matteCharcoal overflow-hidden">
+                                <img
+                                    alt="Water level detector circuit built on a breadboard"
+                                    class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                                    decoding="async"
+                                    height="3072"
+                                    loading="lazy"
+                                    src="images/project-water-level-detector.jpg"
+                                    width="4096"
+                                />
+                                <span
+                                    class="absolute top-3 left-3 px-3 py-1 rounded-full bg-black/75 border border-lightBlue/40 text-lightBlue text-[11px] font-medium"
+                                    >Hardware &amp; EV</span
+                                >
+                            </div>
+                            <div class="p-5 space-y-2">
+                                <h3 class="font-serif text-2xl font-semibold text-[var(--text-main)] group-hover:text-lightBlue transition-colors">
+                                    Water Level Detector System in Loadshedding Conditions.
+                                </h3>
+                                <p class="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
+                                    A capstone project to build a water level detector system that satisfies six given cases and responds accordingly.
+                                    With the use of logic gates in 8-pin ICs and 555Timer ICs, and analog components such as resistors, buzzer, LEDs,
+                                    Capacitors and wires.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-5 pb-4 pt-2 border-t border-[var(--border-hairline)] flex items-center justify-between text-xs text-lightBlue">
+                            <span>Circuits • Sensors • Logic</span>
+                            <i class="fa-solid fa-expand"></i>
+                        </div>
+                    </div>
+                    <div
+                        class="site-card classy-card rounded-2xl overflow-hidden flex flex-col justify-between cursor-pointer group lg:col-span-4 js-viewable"
+                        role="button"
+                        tabindex="0"
+                    >
+                        <div>
+                            <div class="relative h-64 w-full bg-matteCharcoal overflow-hidden">
+                                <img
+                                    alt="NextDose brand and app design board"
+                                    class="w-full h-full object-cover"
+                                    decoding="async"
+                                    height="1024"
+                                    loading="lazy"
+                                    src="images/project-nextdose.jpg"
+                                    width="1536"
+                                />
+                            </div>
+                            <div class="p-5 space-y-2">
+                                <span class="text-[11px] uppercase tracking-widest text-calmGreen font-semibold">New Entry</span>
+                                <h3 class="font-serif text-2xl font-semibold text-[var(--text-main)]">NextDose</h3>
+                                <p class="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
+                                    A demo/prototype system that allows people to book for healthcare services in hospitals and clinics while also
+                                    allowing parents to track their child immunization schedule and doses.<br /><br />Co-developed with Cliff
+                                    Kibalama, Dangton Phiphira and Thulani Mtshwelo in the Africa Tech Festival (ATF) Developer Lab Hackathon, which
+                                    landed us on the 5th position.<br /><br />Built using Github Copilot and VS Code.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- =====================================================================
+             TAB 5: HOBBIES SECTION (CYCLING, XPPEN DIGITAL SKETCHING, CHESS & RUNNING)
+        ====================================================================== -->
+            <section aria-labelledby="navtab-hobbies" class="tab-section space-y-6" id="tab-hobbies" role="tabpanel">
+                <div class="content-grid grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch md:grid-cols-2" id="grid-hobbies">
+                    <!-- Header Banner (12 Columns) -->
+                    <div
+                        class="site-card lg:col-span-12 classy-card rounded-2xl p-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4 md:col-span-2"
+                    >
+                        <div>
+                            <p class="text-xs uppercase tracking-widest text-calmGreen font-semibold">Chapter IV • Pastimes &amp; Everyday Joys</p>
+                            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-[var(--text-main)] mt-1">My Hobbies</h2>
+                        </div>
+                        <span class="text-xs text-lightBlue font-serif italic"
+                            >Staying active on the road, creative on the canvas, and sharp on the board</span
+                        >
+                    </div>
+                    <!-- Hobby 1: Road & Commuter Cycling (6 Columns) -->
+                    <div
+                        class="site-card lg:col-span-6 classy-card rounded-2xl overflow-hidden flex flex-col justify-between cursor-pointer group js-viewable"
+                        role="button"
+                        tabindex="0"
+                    >
+                        <div class="relative w-full bg-matteCharcoal overflow-hidden h-80">
+                            <img
+                                alt="Green mountain bike"
+                                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                                decoding="async"
+                                height="630"
+                                loading="lazy"
+                                src="images/hobby-cycling.jpg"
+                                width="1030"
+                            />
+                        </div>
+                        <div class="p-5 space-y-1.5">
+                            <span class="text-[11px] uppercase tracking-widest text-deepCyan font-semibold">Two Wheels &amp; Mechanics</span>
+                            <h3 class="font-serif text-2xl font-semibold text-[var(--text-main)]">Cycling &amp; Bike Tuning</h3>
+                            <p class="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
+                                Riding through coastal and mountain routes, on two wheels, and hands-on mechanical tuning to keep my bike running
+                                smoothly.
+                            </p>
+                        </div>
+                    </div>
+                    <!-- Hobby 2: Digital Sketching on XPPen Tablet (6 Columns) -->
+                    <div
+                        class="site-card lg:col-span-6 classy-card rounded-2xl overflow-hidden flex flex-col justify-between cursor-pointer group js-viewable"
+                        role="button"
+                        tabindex="0"
+                    >
+                        <div class="relative w-full bg-matteCharcoal overflow-hidden h-80">
+                            <img
+                                alt="Prince Rams sitting on rocks by the sea with mountains in the distance"
+                                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                                decoding="async"
+                                height="2148"
+                                loading="lazy"
+                                src="images/hobby-nature-photography.jpg"
+                                width="3024"
+                            />
+                        </div>
+                        <div class="p-5 space-y-1.5">
+                            <span class="text-[11px] uppercase tracking-widest text-calmGreen font-semibold">Outdoors and WildLife</span>
+                            <h3 class="font-serif text-2xl font-semibold text-[var(--text-main)]">Nature Photography</h3>
+                            <p class="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
+                                I enjoy Nature reserves, Aquariums Mountains and Beaches. I truly appreciate the beauty of this giant blue ball of
+                                rock we were blessed to stay upon. I appreciate the singing birds,(except Hadidaas because those are annoying), the
+                                green vegetation and rocky landscapes.
+                            </p>
+                        </div>
+                    </div>
+                    <!-- Hobby 3: Chess Strategy (6 Columns) -->
+                    <!-- Hobby 4: Strength Training & Long-Distance Running (6 Columns) -->
+                    <div
+                        class="site-card classy-card rounded-2xl overflow-hidden flex flex-col justify-between cursor-pointer group py-8 lg:col-span-6 js-viewable"
+                        role="button"
+                        tabindex="0"
+                    >
+                        <div>
+                            <div class="relative h-80 w-full bg-matteCharcoal overflow-hidden">
+                                <img
+                                    alt="Two people playing giant outdoor chess"
+                                    class="w-full h-full object-cover"
+                                    decoding="async"
+                                    height="1080"
+                                    loading="lazy"
+                                    src="images/hobby-chess.jpg"
+                                    width="1913"
+                                />
+                            </div>
+                            <div class="p-5 space-y-2">
+                                <span class="text-[11px] uppercase tracking-widest text-calmGreen font-semibold">Tactical Mindset</span>
+                                <h3 class="font-serif text-2xl font-semibold text-[var(--text-main)]">Chess</h3>
+                                <p class="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
+                                    Playing competitive and casual chess matches, sharpening foresight, pattern recognition, and calm decision-making
+                                    under pressure.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- =====================================================================
+             TAB 6: INTERESTS SECTION (NATURE & WILDLIFE, SCI-FI/ANIME, ROAD TRIPS)
+        ====================================================================== -->
+            <section aria-labelledby="navtab-interests" class="tab-section space-y-6" id="tab-interests" role="tabpanel">
+                <div class="content-grid grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch md:grid-cols-2" id="grid-interests">
+                    <!-- Header Banner (12 Columns) -->
+                    <div
+                        class="site-card lg:col-span-12 classy-card rounded-2xl p-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4 md:col-span-2"
+                    >
+                        <div>
+                            <p class="text-xs uppercase tracking-widest text-lightBlue font-semibold">Chapter V • Curiosities &amp; Inspirations</p>
+                            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-[var(--text-main)] mt-1">Personal Interests</h2>
+                        </div>
+                        <span class="text-xs text-calmGreen font-serif italic">The wildlife, aesthetics, and adventures that fuel my curiosity</span>
+                    </div>
+                    <!-- Interest 1: Nature & Wildlife Observation (4 Columns) -->
+                    <div class="site-card lg:col-span-4 classy-card rounded-2xl p-6 space-y-3 cursor-pointer js-viewable" role="button" tabindex="0">
+                        <div
+                            class="w-11 h-11 rounded-xl bg-calmGreen/15 border border-calmGreen/40 flex items-center justify-center text-calmGreen text-lg"
+                        >
+                            <i class="fa-solid fa-binoculars"></i>
+                        </div>
+                        <p class="text-[11px] uppercase tracking-widest text-calmGreen font-semibold">Careerpath</p>
+                        <h3 class="font-serif text-2xl font-semibold text-[var(--text-main)]">Engineering and Health</h3>
+                        <p class="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
+                            I aspire to be a Biomedical Engineer one day and use the power of Engineering to assist in the medical space. Medical
+                            device design and Neurology/ Neurological Imaging is my interest.
+                        </p>
+                    </div>
+                    <!-- Interest 2: Visual Storytelling, Sci-Fi & Anime Aesthetics (4 Columns) -->
+                    <div class="site-card lg:col-span-4 classy-card rounded-2xl p-6 space-y-3 cursor-pointer js-viewable" role="button" tabindex="0">
+                        <div
+                            class="w-11 h-11 rounded-xl bg-deepCyan/15 border border-deepCyan/40 flex items-center justify-center text-deepCyan text-lg"
+                        >
+                            <i class="fa-solid fa-film"></i>
+                        </div>
+                        <p class="text-[11px] uppercase tracking-widest text-deepCyan font-semibold">Art &amp; Worldbuilding</p>
+                        <h3 class="font-serif text-2xl font-semibold text-[var(--text-main)]">Film Making, Sci-Fi, Comics</h3>
+                        <p class="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
+                            Sometimes great things are achieved first through imagination, like inventions. I find the world of making entertaining
+                            media such us sci-fi movies and anime very stimulating in that field, and would love to be part of the production at some
+                            point in life.
+                        </p>
+                    </div>
+                    <!-- Interest 3: Road Trips & Travel across South Africa (4 Columns) -->
+                    <div
+                        class="site-card lg:col-span-4 classy-card rounded-2xl p-6 space-y-3 cursor-pointer js-viewable md:col-span-2"
+                        role="button"
+                        tabindex="0"
+                    >
+                        <div
+                            class="w-11 h-11 rounded-xl bg-lightBlue/15 border border-lightBlue/40 flex items-center justify-center text-lightBlue text-lg"
+                        >
+                            <i class="fa-solid fa-route"></i>
+                        </div>
+                        <p class="text-[11px] uppercase tracking-widest text-lightBlue font-semibold">Exploration</p>
+                        <h3 class="font-serif text-2xl font-semibold text-[var(--text-main)]">Travelling</h3>
+                        <p class="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
+                            Drawing the longest line in the country of South Africa is not my final destination, I want to see all 7 wonders of the
+                            world, and the city of drift and anime someday.
+                        </p>
+                    </div>
+                </div>
+            </section>
+            <!-- =====================================================================
+             TAB 7: CONTACT INFO SECTION (DIRECT CARDS & MESSAGE COMPOSER)
+        ====================================================================== -->
+            <section aria-labelledby="navtab-contact" class="tab-section space-y-6" id="tab-contact" role="tabpanel">
+                <div class="content-grid grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch md:grid-cols-2" id="grid-contact">
+                    <!-- Left Column: Direct Personal Contact Cards (6 Columns) -->
+                    <div class="site-card lg:col-span-6 classy-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between space-y-6 md:col-span-2">
+                        <div class="space-y-2">
+                            <p class="text-xs uppercase tracking-widest text-deepCyan font-semibold">Chapter VI • Direct Channels</p>
+                            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-[var(--text-main)]">Contact Information</h2>
+                            <p class="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
+                                Feel free to reach out for me or simply to connect. Click any card below to copy the details.
+                            </p>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                            <!-- Email -->
+                            <div
+                                class="contact-card p-4 rounded-xl bg-black/20 border border-[var(--border-hairline)] hover:border-deepCyan/50 cursor-pointer transition group"
+                                data-copy-card
+                                role="button"
+                                tabindex="0"
+                                aria-label="Copy Direct Email"
+                            >
+                                <div class="flex items-center justify-between text-xs text-deepCyan mb-2">
+                                    <i class="fa-regular fa-envelope text-base" aria-hidden="true"></i>
+                                    <span class="flex items-center gap-2">
+                                        <span class="copy-hint text-[10px] uppercase tracking-wider opacity-75 group-hover:opacity-100"
+                                            >Click to Copy</span
+                                        >
+                                        <a href="mailto:princerams455@gmail.com" class="open-link" aria-label="Send an email" title="Send an email"
+                                            ><i class="fa-solid fa-arrow-up-right-from-square text-[11px]" aria-hidden="true"></i
+                                        ></a>
+                                    </span>
+                                </div>
+                                <p class="text-[11px] uppercase tracking-wider text-[var(--text-muted)]">Direct Email</p>
+                                <p class="contact-value text-xs sm:text-sm font-medium text-[var(--text-main)] [overflow-wrap:anywhere] mt-0.5">
+                                    princerams455@gmail.com
+                                </p>
+                            </div>
+                            <!-- Phone -->
+                            <div
+                                class="contact-card p-4 rounded-xl bg-black/20 border border-[var(--border-hairline)] hover:border-calmGreen/50 cursor-pointer transition group"
+                                data-copy-card
+                                role="button"
+                                tabindex="0"
+                                aria-label="Copy Phone / WhatsApp"
+                            >
+                                <div class="flex items-center justify-between text-xs text-calmGreen mb-2">
+                                    <i class="fa-solid fa-phone text-base" aria-hidden="true"></i>
+                                    <span class="flex items-center gap-2">
+                                        <span class="copy-hint text-[10px] uppercase tracking-wider opacity-75 group-hover:opacity-100"
+                                            >Click to Copy</span
+                                        >
+                                        <a href="tel:+27657151688" class="open-link" aria-label="Call this number" title="Call this number"
+                                            ><i class="fa-solid fa-arrow-up-right-from-square text-[11px]" aria-hidden="true"></i
+                                        ></a>
+                                    </span>
+                                </div>
+                                <p class="text-[11px] uppercase tracking-wider text-[var(--text-muted)]">Phone / WhatsApp</p>
+                                <p class="contact-value text-xs sm:text-sm font-medium text-[var(--text-main)] [overflow-wrap:anywhere] mt-0.5">
+                                    +27 65 715 1688
+                                </p>
+                            </div>
+                            <!-- LinkedIn -->
+                            <div
+                                class="contact-card p-4 rounded-xl bg-black/20 border border-[var(--border-hairline)] hover:border-lightBlue/50 cursor-pointer transition group"
+                                data-copy-card
+                                role="button"
+                                tabindex="0"
+                                data-copy="https://www.linkedin.com/in/mapinye-prince-rammalo"
+                                aria-label="Copy LinkedIn"
+                            >
+                                <div class="flex items-center justify-between text-xs text-lightBlue mb-2">
+                                    <i class="fa-brands fa-linkedin text-base" aria-hidden="true"></i>
+                                    <span class="flex items-center gap-2">
+                                        <span class="copy-hint text-[10px] uppercase tracking-wider opacity-75 group-hover:opacity-100"
+                                            >Click to Copy</span
+                                        >
+                                        <a
+                                            href="https://www.linkedin.com/in/mapinye-prince-rammalo"
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            class="open-link"
+                                            aria-label="Open LinkedIn profile"
+                                            title="Open LinkedIn profile"
+                                            ><i class="fa-solid fa-arrow-up-right-from-square text-[11px]" aria-hidden="true"></i
+                                        ></a>
+                                    </span>
+                                </div>
+                                <p class="text-[11px] uppercase tracking-wider text-[var(--text-muted)]">LinkedIn</p>
+                                <p class="contact-value text-xs sm:text-sm font-medium text-[var(--text-main)] [overflow-wrap:anywhere] mt-0.5">
+                                    www.linkedin.com/in/mapinye-prince-rammalo
+                                </p>
+                            </div>
+                            <!-- GitHub -->
+                            <div
+                                class="contact-card p-4 rounded-xl bg-black/20 border border-[var(--border-hairline)] hover:border-lightBlue/50 cursor-pointer transition group"
+                                data-copy-card
+                                role="button"
+                                tabindex="0"
+                                aria-label="Copy GitHub"
+                            >
+                                <div class="flex items-center justify-between text-xs text-lightBlue mb-2">
+                                    <i class="fa-brands fa-github text-base" aria-hidden="true"></i>
+                                    <span class="flex items-center gap-2">
+                                        <span class="copy-hint text-[10px] uppercase tracking-wider opacity-75 group-hover:opacity-100"
+                                            >Click to Copy</span
+                                        >
+                                        <a
+                                            href="https://github.com/princerams55"
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            class="open-link"
+                                            aria-label="Open GitHub profile"
+                                            title="Open GitHub profile"
+                                            ><i class="fa-solid fa-arrow-up-right-from-square text-[11px]" aria-hidden="true"></i
+                                        ></a>
+                                    </span>
+                                </div>
+                                <p class="text-[11px] uppercase tracking-wider text-[var(--text-muted)]">GitHub</p>
+                                <p class="contact-value text-xs sm:text-sm font-medium text-[var(--text-main)] [overflow-wrap:anywhere] mt-0.5">
+                                    https://github.com/princerams55
+                                </p>
+                            </div>
+                            <!-- FACEBOOK — replace YOUR_FACEBOOK_HANDLE in the link (href) AND in the text below -->
+                            <div
+                                class="contact-card p-4 rounded-xl bg-black/20 border border-[var(--border-hairline)] hover:border-deepCyan/50 cursor-pointer transition group"
+                                data-copy-card
+                                role="button"
+                                tabindex="0"
+                                aria-label="Copy Facebook"
+                            >
+                                <div class="flex items-center justify-between text-xs text-deepCyan mb-2">
+                                    <i class="fa-brands fa-facebook text-base" aria-hidden="true"></i>
+                                    <span class="flex items-center gap-2">
+                                        <span class="copy-hint text-[10px] uppercase tracking-wider opacity-75 group-hover:opacity-100"
+                                            >Click to Copy</span
+                                        >
+                                        <a
+                                            href="https://www.facebook.com/princerams55"
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            class="open-link"
+                                            aria-label="Open Facebook profile"
+                                            title="Open Facebook profile"
+                                            ><i class="fa-solid fa-arrow-up-right-from-square text-[11px]" aria-hidden="true"></i
+                                        ></a>
+                                    </span>
+                                </div>
+                                <p class="text-[11px] uppercase tracking-wider text-[var(--text-muted)]">Facebook</p>
+                                <p class="contact-value text-xs sm:text-sm font-medium text-[var(--text-main)] [overflow-wrap:anywhere] mt-0.5">
+                                    facebook.com/princerams55
+                                </p>
+                            </div>
+                            <!-- INSTAGRAM — replace YOUR_INSTAGRAM_HANDLE in the link (href) AND in the text below -->
+                            <div
+                                class="contact-card p-4 rounded-xl bg-black/20 border border-[var(--border-hairline)] hover:border-calmGreen/50 cursor-pointer transition group"
+                                data-copy-card
+                                role="button"
+                                tabindex="0"
+                                aria-label="Copy Instagram"
+                            >
+                                <div class="flex items-center justify-between text-xs text-calmGreen mb-2">
+                                    <i class="fa-brands fa-instagram text-base" aria-hidden="true"></i>
+                                    <span class="flex items-center gap-2">
+                                        <span class="copy-hint text-[10px] uppercase tracking-wider opacity-75 group-hover:opacity-100"
+                                            >Click to Copy</span
+                                        >
+                                        <a
+                                            href="https://www.instagram.com/princerams55"
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            class="open-link"
+                                            aria-label="Open Instagram profile"
+                                            title="Open Instagram profile"
+                                            ><i class="fa-solid fa-arrow-up-right-from-square text-[11px]" aria-hidden="true"></i
+                                        ></a>
+                                    </span>
+                                </div>
+                                <p class="text-[11px] uppercase tracking-wider text-[var(--text-muted)]">Instagram</p>
+                                <p class="contact-value text-xs sm:text-sm font-medium text-[var(--text-main)] [overflow-wrap:anywhere] mt-0.5">
+                                    @princerams55
+                                </p>
+                            </div>
+                            <!-- THREADS — replace YOUR_THREADS_HANDLE in the link (href) AND in the text below -->
+                            <div
+                                class="contact-card p-4 rounded-xl bg-black/20 border border-[var(--border-hairline)] hover:border-lightBlue/50 cursor-pointer transition group"
+                                data-copy-card
+                                role="button"
+                                tabindex="0"
+                                aria-label="Copy Threads"
+                            >
+                                <div class="flex items-center justify-between text-xs text-lightBlue mb-2">
+                                    <i class="fa-brands fa-threads text-base" aria-hidden="true"></i>
+                                    <span class="flex items-center gap-2">
+                                        <span class="copy-hint text-[10px] uppercase tracking-wider opacity-75 group-hover:opacity-100"
+                                            >Click to Copy</span
+                                        >
+                                        <a
+                                            href="https://www.threads.com/@princerams55"
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            class="open-link"
+                                            aria-label="Open Threads profile"
+                                            title="Open Threads profile"
+                                            ><i class="fa-solid fa-arrow-up-right-from-square text-[11px]" aria-hidden="true"></i
+                                        ></a>
+                                    </span>
+                                </div>
+                                <p class="text-[11px] uppercase tracking-wider text-[var(--text-muted)]">Threads</p>
+                                <p class="contact-value text-xs sm:text-sm font-medium text-[var(--text-main)] [overflow-wrap:anywhere] mt-0.5">
+                                    @princerams55
+                                </p>
+                            </div>
+                            <!-- Location -->
+                            <div class="contact-card p-4 rounded-xl bg-black/20 border border-[var(--border-hairline)]">
+                                <div class="flex items-center justify-between text-xs text-calmGreen mb-2">
+                                    <i class="fa-solid fa-location-dot text-base" aria-hidden="true"></i>
+                                    <span class="text-[10px] uppercase tracking-wider">South Africa</span>
+                                </div>
+                                <p class="text-[11px] uppercase tracking-wider text-[var(--text-muted)]">Location</p>
+                                <p class="contact-value text-xs sm:text-sm font-medium text-[var(--text-main)] [overflow-wrap:anywhere] mt-0.5">
+                                    Cape Town / Limpopo, SA
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Right Column: Interactive Message Composer (6 Columns) -->
+                    <div class="site-card lg:col-span-6 classy-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between md:col-span-2">
+                        <div>
+                            <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-[var(--text-main)]">Send a Direct Message</h3>
+                            <p class="text-xs text-[var(--text-muted)] mt-1 mb-5">
+                                Compose a note below to open directly in your mail client or save a quick message.
+                            </p>
+                            <form class="space-y-4" onsubmit="submitPersonalMessage(event)">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                                    <div>
+                                        <label class="block text-xs text-lightBlue mb-1" for="noteSenderName">Your Name</label>
+                                        <input
+                                            autocomplete="name"
+                                            class="w-full px-3.5 py-2.5 rounded-xl bg-black/25 border border-[var(--border-hairline)] focus:border-deepCyan focus:outline-none text-sm text-[var(--text-main)]"
+                                            id="noteSenderName"
+                                            placeholder="e.g., Alex or Ben"
+                                            required
+                                            type="text"
+                                        />
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs text-calmGreen mb-1" for="noteSenderEmail">Your Email</label>
+                                        <input
+                                            autocomplete="email"
+                                            class="w-full px-3.5 py-2.5 rounded-xl bg-black/25 border border-[var(--border-hairline)] focus:border-calmGreen focus:outline-none text-sm text-[var(--text-main)]"
+                                            id="noteSenderEmail"
+                                            placeholder="you@example.com"
+                                            required
+                                            type="email"
+                                        />
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-xs text-lightBlue mb-1" for="noteSubject">Topic</label>
+                                    <input
+                                        class="w-full px-3.5 py-2.5 rounded-xl bg-black/25 border border-[var(--border-hairline)] focus:border-deepCyan focus:outline-none text-sm text-[var(--text-main)]"
+                                        id="noteSubject"
+                                        placeholder="Project collaboration, art, chess challenge, or hello!"
+                                        required
+                                        type="text"
+                                    />
+                                </div>
+                                <div>
+                                    <label class="block text-xs text-[var(--text-muted)] mb-1" for="noteBody">Message</label>
+                                    <textarea
+                                        class="w-full px-3.5 py-2.5 rounded-xl bg-black/25 border border-[var(--border-hairline)] focus:border-deepCyan focus:outline-none text-sm text-[var(--text-main)] resize-none"
+                                        id="noteBody"
+                                        placeholder="Hi Prince..."
+                                        required
+                                        rows="3"
+                                    ></textarea>
+                                </div>
+                                <button
+                                    class="classy-btn w-full py-3 rounded-xl bg-gradient-to-r from-deepCyan to-calmGreen text-velvetBlack font-semibold text-sm tracking-wide shadow-md flex items-center justify-center space-x-2"
+                                    type="submit"
+                                >
+                                    <i class="fa-regular fa-paper-plane"></i>
+                                    <span>Send Message to Prince Rams</span>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="w-full border-t border-[var(--border-hairline)] bg-[var(--bg-primary)]/90 px-4 sm:px-8 py-3 z-30">
+            <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between text-xs text-[var(--text-muted)] gap-2">
+                <div class="flex items-center space-x-2">
+                    <span class="w-2 h-2 rounded-full bg-calmGreen"></span>
+                    <span>© 2026 Mapinye Prince Rammalo (Prince Rams) • All rights reserved.</span>
+                </div>
+                <div class="flex items-center flex-wrap justify-center gap-4">
+                    <button class="hover:text-deepCyan transition" onclick="switchTab('home', event)">Home</button>
+                    <button class="hover:text-calmGreen transition" onclick="switchTab('about', event)">About</button>
+                    <button class="hover:text-lightBlue transition" onclick="switchTab('education', event)">Education</button>
+                    <button class="hover:text-deepCyan transition" onclick="switchTab('project', event)">Project</button>
+                    <button class="hover:text-calmGreen transition" onclick="switchTab('hobbies', event)">Hobbies</button>
+                    <button class="hover:text-lightBlue transition" onclick="switchTab('interests', event)">Interests</button>
+                    <button class="hover:text-deepCyan transition" onclick="switchTab('contact', event)">Contact Info</button>
+                </div>
+            </div>
+        </footer>
+
+        <!-- ================= PHOTO / STORY POP-OUT ================= -->
+        <div id="viewer" class="viewer" hidden role="dialog" aria-modal="true" aria-labelledby="viewerTitle">
+            <div class="viewer-backdrop" data-viewer-close></div>
+            <div class="viewer-panel" tabindex="-1">
+                <div class="viewer-bar">
+                    <span class="viewer-kicker">Closer Look</span>
+                    <span id="viewerDims" class="viewer-dims"></span>
+                    <div class="viewer-actions">
+                        <button type="button" id="viewerZoom" class="viewer-btn" aria-pressed="false" hidden>Actual size</button>
+                        <button type="button" class="viewer-btn viewer-close" data-viewer-close aria-label="Close">
+                            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                </div>
+                <div id="viewerStage" class="viewer-stage" hidden>
+                    <img id="viewerImg" class="viewer-img" alt="" decoding="async" />
+                </div>
+                <div class="viewer-text">
+                    <h4 id="viewerTitle" class="font-serif text-2xl sm:text-3xl font-semibold text-lightBlue"></h4>
+                    <div id="viewerBody" class="viewer-body"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= TOAST (small confirmation message) ================= -->
+        <div id="siteToast" class="site-toast" role="status" aria-live="polite">
+            <i id="siteToastIcon" class="fa-solid fa-circle-check text-calmGreen" aria-hidden="true"></i>
+            <span id="siteToastText"></span>
+        </div>
+
+        <script>
+            (function () {
+                "use strict";
+
+                /* ==========================================================================
+               SETTINGS — the only things you might want to change in this file
+               ========================================================================== */
+                const CONTACT_EMAIL = "princerams455@gmail.com"; // the "Send a Direct Message" form emails this address
+                const THEME_KEY = "prince_rams_theme"; // remembers the visitor's Noir / Ivory choice
+
+                const TABS = ["home", "about", "education", "project", "hobbies", "interests", "contact"];
+
+                /* ==========================================================================
+               HELPERS
+               ========================================================================== */
+                const $ = (sel, scope) => (scope || document).querySelector(sel);
+                const $$ = (sel, scope) => Array.from((scope || document).querySelectorAll(sel));
+
+                const root = document.documentElement;
+                const main = $("#websiteStageRoot");
+                const header = $(".site-header");
+                const nav = $(".site-nav");
+                const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+                const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+                const touchOnly = window.matchMedia("(hover: none)").matches;
+                // Same breakpoint as the CSS: on big screens only the middle area scrolls,
+                // everywhere else the whole page scrolls.
+                const appLayoutQuery = window.matchMedia("(min-width: 1024px) and (min-height: 700px)");
+
+                // Tidy up data an older version of this page stored in visitors' browsers
+                try {
+                    localStorage.removeItem("prince_rams_classy_personal_site_v3");
+                } catch (e) {
+                    /* ignore */
+                }
+
+                /* ==========================================================================
+               1) TOAST (small confirmation message)
+               ========================================================================== */
+                const toast = $("#siteToast");
+                const toastText = $("#siteToastText");
+                const toastIcon = $("#siteToastIcon");
+                let toastTimer = 0;
+
+                function showToast(message, icon) {
+                    if (!toast) return;
+                    toastText.textContent = message;
+                    toastIcon.className = "fa-solid " + (icon || "fa-circle-check") + " text-calmGreen";
+                    toast.classList.add("is-visible");
+                    clearTimeout(toastTimer);
+                    toastTimer = setTimeout(() => toast.classList.remove("is-visible"), 2600);
+                }
+
+                /* ==========================================================================
+               2) CLICK EFFECTS (ripple rings + particles) — only animates while needed
+               ========================================================================== */
+                const canvas = $("#silkClickCanvas");
+                const ctx = canvas.getContext("2d");
+                const colors = ["#22b8cf", "#68a38b", "#a5d8ff"];
+                let rings = [];
+                let particles = [];
+                let frameId = 0;
+                let dpr = 1;
+
+                function sizeCanvas() {
+                    dpr = Math.min(window.devicePixelRatio || 1, 2);
+                    canvas.width = Math.round(window.innerWidth * dpr);
+                    canvas.height = Math.round(window.innerHeight * dpr);
+                    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                }
+                sizeCanvas();
+                window.addEventListener("resize", sizeCanvas);
+
+                function burst(x, y) {
+                    rings.push({ x, y, r: 2, maxR: 54, alpha: 0.85, color: colors[0], lw: 1.6 });
+                    rings.push({ x, y, r: 1, maxR: 36, alpha: 0.65, color: colors[1], lw: 1.2 });
+                    rings.push({ x, y, r: 1, maxR: 20, alpha: 0.55, color: colors[2], lw: 1.0 });
+
+                    const shapes = ["diamond", "circle", "cross"];
+                    for (let i = 0; i < 12; i++) {
+                        const angle = (Math.PI * 2 * i) / 12 + (Math.random() - 0.5) * 0.4;
+                        const speed = 1.0 + Math.random() * 2.5;
+                        particles.push({
+                            x,
+                            y,
+                            vx: Math.cos(angle) * speed,
+                            vy: Math.sin(angle) * speed - 0.35,
+                            size: 2.2 + Math.random() * 2.5,
+                            rotation: Math.random() * Math.PI,
+                            vRot: (Math.random() - 0.5) * 0.08,
+                            alpha: 0.95,
+                            shape: shapes[i % shapes.length],
+                            color: colors[i % colors.length],
+                        });
+                    }
+                    if (!frameId) frameId = requestAnimationFrame(drawFrame);
+                }
+
+                function drawFrame() {
+                    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+                    for (let i = rings.length - 1; i >= 0; i--) {
+                        const ring = rings[i];
+                        ring.r += (ring.maxR - ring.r) * 0.14;
+                        ring.alpha -= 0.022;
+                        if (ring.alpha <= 0) {
+                            rings.splice(i, 1);
+                            continue;
+                        }
+                        ctx.save();
+                        ctx.beginPath();
+                        ctx.arc(ring.x, ring.y, ring.r, 0, Math.PI * 2);
+                        ctx.strokeStyle = ring.color;
+                        ctx.globalAlpha = Math.max(0, ring.alpha);
+                        ctx.lineWidth = ring.lw;
+                        ctx.stroke();
+                        ctx.restore();
+                    }
+
+                    for (let i = particles.length - 1; i >= 0; i--) {
+                        const p = particles[i];
+                        p.x += p.vx;
+                        p.y += p.vy;
+                        p.vx *= 0.96;
+                        p.vy *= 0.96;
+                        p.rotation += p.vRot;
+                        p.alpha -= 0.022;
+                        if (p.alpha <= 0) {
+                            particles.splice(i, 1);
+                            continue;
+                        }
+                        ctx.save();
+                        ctx.translate(p.x, p.y);
+                        ctx.rotate(p.rotation);
+                        ctx.fillStyle = p.color;
+                        ctx.strokeStyle = p.color;
+                        ctx.globalAlpha = Math.max(0, p.alpha);
+                        ctx.shadowColor = p.color;
+                        ctx.shadowBlur = 6;
+                        if (p.shape === "diamond") {
+                            ctx.beginPath();
+                            ctx.moveTo(0, -p.size);
+                            ctx.lineTo(p.size, 0);
+                            ctx.lineTo(0, p.size);
+                            ctx.lineTo(-p.size, 0);
+                            ctx.closePath();
+                            ctx.fill();
+                        } else if (p.shape === "cross") {
+                            ctx.lineWidth = 1.3;
+                            ctx.beginPath();
+                            ctx.moveTo(-p.size, 0);
+                            ctx.lineTo(p.size, 0);
+                            ctx.moveTo(0, -p.size);
+                            ctx.lineTo(0, p.size);
+                            ctx.stroke();
+                        } else {
+                            ctx.beginPath();
+                            ctx.arc(0, 0, p.size * 0.75, 0, Math.PI * 2);
+                            ctx.fill();
+                        }
+                        ctx.restore();
+                    }
+
+                    // Stop the animation loop when nothing is left to draw (saves battery on phones)
+                    frameId = rings.length || particles.length ? requestAnimationFrame(drawFrame) : 0;
+                }
+
+                if (!reducedMotion) {
+                    // pointerdown fires instantly for mouse AND touch (mousedown is delayed on phones)
+                    window.addEventListener("pointerdown", (e) => burst(e.clientX, e.clientY), { passive: true });
+                }
+
+                /* Button ripple + glow (used by the inline onclick handlers) */
+                function spawnButtonSilkRipple(event) {
+                    const btn = event && event.currentTarget;
+                    if (!btn || !btn.getBoundingClientRect) return;
+
+                    btn.classList.remove("btn-spring-clicked");
+                    void btn.offsetWidth;
+                    btn.classList.add("btn-spring-clicked");
+                    btn.addEventListener("animationend", function done(e) {
+                        if (e.animationName === "btnGlowPulse") {
+                            btn.classList.remove("btn-spring-clicked");
+                            btn.removeEventListener("animationend", done);
+                        }
+                    });
+
+                    if (reducedMotion) return;
+                    const rect = btn.getBoundingClientRect();
+                    const size = Math.max(rect.width, rect.height);
+                    const span = document.createElement("span");
+                    span.style.width = span.style.height = size + "px";
+                    span.style.left = event.clientX - rect.left - size / 2 + "px";
+                    span.style.top = event.clientY - rect.top - size / 2 + "px";
+                    span.className = "silk-ripple";
+                    const old = btn.querySelector(".silk-ripple");
+                    if (old) old.remove();
+                    btn.appendChild(span);
+                    setTimeout(() => span.remove(), 700);
+                }
+
+                /* ==========================================================================
+               3) MOUSE-ONLY EXTRAS: magnetic buttons + gentle 3D card tilt
+               ========================================================================== */
+                if (finePointer && !reducedMotion) {
+                    document.addEventListener("mousemove", (e) => {
+                        const btn = e.target.closest(".classy-btn");
+                        if (btn) {
+                            const r = btn.getBoundingClientRect();
+                            const mx = (e.clientX - (r.left + r.width / 2)) * 0.14;
+                            const my = (e.clientY - (r.top + r.height / 2)) * 0.18;
+                            btn.style.transform = "translate(" + mx + "px, " + (my - 1.5) + "px)";
+                        }
+
+                        const card = e.target.closest(".site-card");
+                        if (card && !viewerOpen) {
+                            const r = card.getBoundingClientRect();
+                            const relX = (e.clientX - r.left) / r.width - 0.5;
+                            const relY = (e.clientY - r.top) / r.height - 0.5;
+                            card.style.setProperty("--rx", (-relY * 4).toFixed(2) + "deg");
+                            card.style.setProperty("--ry", (relX * 4).toFixed(2) + "deg");
+                            card.classList.add("is-tilting");
+                        }
+                    });
+
+                    document.addEventListener("mouseout", (e) => {
+                        const btn = e.target.closest(".classy-btn");
+                        if (btn && !btn.contains(e.relatedTarget)) btn.style.transform = "";
+
+                        const card = e.target.closest(".site-card");
+                        if (card && !card.contains(e.relatedTarget)) {
+                            card.classList.remove("is-tilting");
+                            card.style.removeProperty("--rx");
+                            card.style.removeProperty("--ry");
+                        }
+                    });
+                }
+
+                /* ==========================================================================
+               4) TABS (with #links and a working Android/browser Back button)
+               ========================================================================== */
+                let activeTab = null;
+
+                function centerActiveTab(btn) {
+                    if (!nav || !btn || nav.scrollWidth <= nav.clientWidth) return;
+                    const left = btn.offsetLeft - (nav.clientWidth - btn.offsetWidth) / 2;
+                    nav.scrollTo({ left: left, behavior: reducedMotion ? "auto" : "smooth" });
+                }
+
+                function showTab(tabId, options) {
+                    const opts = options || {};
+                    if (TABS.indexOf(tabId) === -1) tabId = "home";
+                    const changed = tabId !== activeTab;
+                    activeTab = tabId;
+
+                    $$(".nav-tab").forEach((btn) => {
+                        const on = btn.getAttribute("data-tab") === tabId;
+                        btn.classList.toggle("active", on);
+                        btn.setAttribute("aria-selected", on ? "true" : "false");
+                        if (on) centerActiveTab(btn);
+                    });
+                    $$(".tab-section").forEach((sec) => {
+                        sec.classList.toggle("active-tab", sec.id === "tab-" + tabId);
+                    });
+
+                    if (changed) {
+                        if (main) main.scrollTop = 0;
+                        window.scrollTo(0, 0);
+                        if (header) header.classList.remove("is-hidden");
+                        if (opts.push) {
+                            try {
+                                history.pushState({ tab: tabId }, "", "#" + tabId);
+                            } catch (e) {
+                                /* ignore */
+                            }
+                        }
+                    }
+                }
+
+                function tabFromHash() {
+                    const id = decodeURIComponent((location.hash || "").replace("#", ""));
+                    return TABS.indexOf(id) !== -1 ? id : "home";
+                }
+
+                // Called by the buttons: onclick="switchTab('about', event)"
+                window.switchTab = function (tabId, event) {
+                    if (event) spawnButtonSilkRipple(event);
+                    showTab(tabId, { push: true });
+                };
+
+                /* Hide the header while reading down a long page on phones/tablets; show it on scroll up */
+                let lastY = 0;
+                let scrollTicking = false;
+                window.addEventListener(
+                    "scroll",
+                    () => {
+                        if (appLayoutQuery.matches || scrollTicking || !header) return;
+                        scrollTicking = true;
+                        requestAnimationFrame(() => {
+                            const y = Math.max(0, window.scrollY);
+                            const delta = y - lastY;
+                            if (y < 80 || delta < -6) header.classList.remove("is-hidden");
+                            else if (delta > 8) header.classList.add("is-hidden");
+                            lastY = y;
+                            scrollTicking = false;
+                        });
+                    },
+                    { passive: true },
+                );
+                if (header) header.addEventListener("focusin", () => header.classList.remove("is-hidden"));
+
+                /* ==========================================================================
+               5) CLICK-TO-COPY (contact cards)
+               ========================================================================== */
+                function copyText(text) {
+                    // Modern way (needs https:// or localhost), with a fallback for plain http / older browsers
+                    const fallback = () =>
+                        new Promise((resolve, reject) => {
+                            const ta = document.createElement("textarea");
+                            ta.value = text;
+                            ta.setAttribute("readonly", "");
+                            ta.style.cssText = "position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;pointer-events:none;";
+                            document.body.appendChild(ta);
+                            ta.focus({ preventScroll: true });
+                            ta.select();
+                            ta.setSelectionRange(0, text.length);
+                            let ok = false;
+                            try {
+                                ok = document.execCommand("copy");
+                            } catch (e) {
+                                ok = false;
+                            }
+                            ta.remove();
+                            ok ? resolve() : reject(new Error("copy failed"));
+                        });
+
+                    if (navigator.clipboard && window.isSecureContext) {
+                        return navigator.clipboard.writeText(text).catch(fallback);
+                    }
+                    return fallback();
+                }
+
+                function handleCopyCard(card, event) {
+                    if (event) spawnButtonSilkRipple({ currentTarget: card, clientX: event.clientX || 0, clientY: event.clientY || 0 });
+                    const valueEl = $(".contact-value", card);
+                    const text = (card.getAttribute("data-copy") || (valueEl ? valueEl.textContent : "")).trim();
+                    if (!text) return;
+
+                    const hint = $(".copy-hint", card);
+                    const originalHint = hint ? hint.getAttribute("data-hint") || hint.textContent : "";
+
+                    copyText(text)
+                        .then(() => {
+                            showToast("Copied: " + text, "fa-copy");
+                            card.classList.add("is-copied");
+                            if (hint) hint.textContent = "Copied!";
+                            setTimeout(() => {
+                                card.classList.remove("is-copied");
+                                if (hint) hint.textContent = originalHint;
+                            }, 1600);
+                        })
+                        .catch(() => {
+                            showToast("Could not copy automatically — please select the text and copy it.", "fa-triangle-exclamation");
+                        });
+                }
+
+                // Phones have no hover/click: say "Tap" instead
+                if (touchOnly) {
+                    $$(".copy-hint").forEach((el) => {
+                        el.textContent = "Tap to Copy";
+                        el.setAttribute("data-hint", "Tap to Copy");
+                    });
+                }
+
+                // Social handle links that still contain a YOUR_ placeholder stay hidden until you replace them
+                $$("a.open-link").forEach((a) => {
+                    if (/YOUR_/i.test(a.getAttribute("href") || "")) a.hidden = true;
+                });
+
+                /* ==========================================================================
+               6) PHOTO / STORY POP-OUT
+               ========================================================================== */
+                const viewer = $("#viewer");
+                const viewerPanel = $(".viewer-panel", viewer);
+                const viewerStage = $("#viewerStage");
+                const viewerImg = $("#viewerImg");
+                const viewerDims = $("#viewerDims");
+                const viewerZoom = $("#viewerZoom");
+                const viewerTitle = $("#viewerTitle");
+                const viewerBody = $("#viewerBody");
+                let viewerOpen = false;
+                let lastFocus = null;
+
+                function updateZoomAvailability() {
+                    if (!viewerOpen || viewerStage.hidden) return;
+                    const wasActual = viewerStage.classList.contains("is-actual");
+                    // Is the photo being shrunk to fit the screen? Then offer "Actual size".
+                    const shrunk = wasActual || viewerImg.naturalWidth > viewerImg.clientWidth + 1;
+                    viewerZoom.hidden = !shrunk;
+                    viewerStage.classList.toggle("is-fit-only", !shrunk);
+                }
+
+                function setActualSize(on) {
+                    viewerStage.classList.toggle("is-actual", on);
+                    viewerZoom.textContent = on ? "Fit to screen" : "Actual size";
+                    viewerZoom.setAttribute("aria-pressed", on ? "true" : "false");
+                    if (!on) {
+                        viewerStage.scrollTop = 0;
+                        viewerStage.scrollLeft = 0;
+                    }
+                    updateZoomAvailability();
+                }
+
+                function openViewer(card) {
+                    const img = $("img", card);
+                    const heading = $("h3, h2", card);
+                    const title = card.getAttribute("data-viewer-title") || (heading ? heading.textContent.trim() : "Personal Highlight");
+
+                    // Description: explicit text if given, otherwise every normal paragraph on the card
+                    let paragraphs = [];
+                    if (card.hasAttribute("data-viewer-text")) {
+                        paragraphs = [card.getAttribute("data-viewer-text")];
+                    } else {
+                        paragraphs = $$("p", card)
+                            .filter((p) => !p.classList.contains("uppercase"))
+                            .map((p) => p.textContent.replace(/\s+/g, " ").trim())
+                            .filter(Boolean);
+                    }
+
+                    viewerTitle.textContent = title;
+                    viewerBody.textContent = "";
+                    paragraphs.forEach((t) => {
+                        const p = document.createElement("p");
+                        p.textContent = t;
+                        viewerBody.appendChild(p);
+                    });
+
+                    // Photo: shown whole (never cropped) at its real proportions
+                    viewerStage.classList.remove("is-actual");
+                    viewerZoom.textContent = "Actual size";
+                    viewerZoom.setAttribute("aria-pressed", "false");
+                    viewerZoom.hidden = true;
+                    viewerDims.textContent = "";
+                    if (img) {
+                        viewerStage.hidden = false;
+                        viewerPanel.classList.remove("is-text-only");
+                        viewerImg.onload = () => {
+                            viewerDims.textContent = viewerImg.naturalWidth + " × " + viewerImg.naturalHeight + " px";
+                            updateZoomAvailability();
+                        };
+                        viewerImg.alt = img.alt || title;
+                        // data-full="..." on an <img> lets you point the pop-out at a bigger file if you ever add thumbnails
+                        viewerImg.src = img.getAttribute("data-full") || img.currentSrc || img.src;
+                        if (viewerImg.complete && viewerImg.naturalWidth) viewerImg.onload();
+                    } else {
+                        viewerStage.hidden = true;
+                        viewerImg.removeAttribute("src");
+                        viewerPanel.classList.add("is-text-only");
+                    }
+
+                    card.classList.remove("card-pulse-active");
+                    void card.offsetWidth;
+                    card.classList.add("card-pulse-active");
+
+                    lastFocus = document.activeElement;
+                    viewer.hidden = false;
+                    viewerOpen = true;
+                    root.classList.add("viewer-open");
+                    viewerPanel.scrollTop = 0;
+                    $(".viewer-close", viewer).focus({ preventScroll: true });
+
+                    // Lets the phone's Back button close the pop-out instead of leaving the site
+                    try {
+                        history.pushState({ viewer: true }, "");
+                    } catch (e) {
+                        /* ignore */
+                    }
+                }
+
+                function hideViewer() {
+                    if (!viewerOpen) return;
+                    viewer.hidden = true;
+                    viewerOpen = false;
+                    root.classList.remove("viewer-open");
+                    viewerImg.removeAttribute("src");
+                    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+                }
+
+                function closeViewer() {
+                    if (viewerOpen && history.state && history.state.viewer) history.back();
+                    else hideViewer();
+                }
+
+                viewerImg.addEventListener("click", () => {
+                    if (!viewerZoom.hidden) setActualSize(!viewerStage.classList.contains("is-actual"));
+                });
+                viewerZoom.addEventListener("click", () => setActualSize(!viewerStage.classList.contains("is-actual")));
+                $$("[data-viewer-close]", viewer).forEach((el) => el.addEventListener("click", closeViewer));
+                window.addEventListener("resize", updateZoomAvailability);
+
+                document.addEventListener("keydown", (e) => {
+                    if (viewerOpen) {
+                        if (e.key === "Escape") {
+                            e.preventDefault();
+                            closeViewer();
+                            return;
+                        }
+                        if (e.key === "Tab") {
+                            const items = $$("button", viewer).filter((b) => !b.hidden && b.offsetParent !== null);
+                            if (!items.length) return;
+                            const first = items[0];
+                            const last = items[items.length - 1];
+                            if (!viewer.contains(document.activeElement)) {
+                                e.preventDefault();
+                                first.focus();
+                            } else if (e.shiftKey && document.activeElement === first) {
+                                e.preventDefault();
+                                last.focus();
+                            } else if (!e.shiftKey && document.activeElement === last) {
+                                e.preventDefault();
+                                first.focus();
+                            }
+                        }
+                        return;
+                    }
+                    // Keyboard: Enter / Space activates cards that act like buttons
+                    if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches(".js-viewable, .contact-card")) {
+                        e.preventDefault();
+                        e.target.click();
+                    }
+                });
+
+                /* ==========================================================================
+               7) ONE CLICK HANDLER FOR CARDS (copy + pop-out)
+               ========================================================================== */
+                document.addEventListener("click", (e) => {
+                    if (e.target.closest("a")) return; // real links (e.g. "open profile") just work
+
+                    const copyCard = e.target.closest(".contact-card[data-copy-card]");
+                    if (copyCard) {
+                        handleCopyCard(copyCard, e);
+                        return;
+                    }
+
+                    const viewable = e.target.closest(".js-viewable");
+                    if (viewable && !e.target.closest("button")) openViewer(viewable);
+                });
+
+                /* ==========================================================================
+               8) LIGHT / DARK THEME SWITCH (visitor preference only)
+               ========================================================================== */
+                const themeMeta = $('meta[name="theme-color"]');
+
+                function applyTheme(theme) {
+                    const ivory = theme === "ivory";
+                    root.classList.toggle("theme-ivory", ivory);
+                    root.classList.toggle("theme-noir", !ivory);
+                    if (themeMeta) themeMeta.setAttribute("content", ivory ? "#f6f4ef" : "#0b0e12");
+                    const btn = $("#themeToggle");
+                    if (btn) {
+                        btn.setAttribute("aria-pressed", ivory ? "true" : "false");
+                        btn.title = ivory ? "Switch to Noir Black theme" : "Switch to Classic Ivory theme";
+                    }
+                }
+
+                window.toggleTheme = function (event) {
+                    if (event) spawnButtonSilkRipple(event);
+                    const next = root.classList.contains("theme-ivory") ? "noir" : "ivory";
+                    applyTheme(next);
+                    try {
+                        localStorage.setItem(THEME_KEY, next);
+                    } catch (e) {
+                        /* ignore */
+                    }
+                };
+
+                /* ==========================================================================
+               9) CONTACT FORM — opens the visitor's email app, pre-filled
+               ========================================================================== */
+                window.submitPersonalMessage = function (event) {
+                    event.preventDefault();
+                    const form = event.target;
+                    const name = $("#noteSenderName").value.trim();
+                    const email = $("#noteSenderEmail").value.trim();
+                    const subject = $("#noteSubject").value.trim();
+                    const message = $("#noteBody").value.trim();
+
+                    const body = "From: " + name + " <" + email + ">\n\n" + message;
+                    const href = "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+
+                    showToast("Thank you, " + name + "! Opening your email app…", "fa-paper-plane");
+                    window.location.href = href;
+                    form.reset();
+                };
+
+                /* ==========================================================================
+               START-UP
+               ========================================================================== */
+                let savedTheme = null;
+                try {
+                    savedTheme = localStorage.getItem(THEME_KEY);
+                } catch (e) {
+                    /* ignore */
+                }
+                applyTheme(savedTheme === "ivory" ? "ivory" : "noir");
+
+                showTab(tabFromHash(), { push: false });
+                try {
+                    history.replaceState({ tab: activeTab }, "");
+                } catch (e) {
+                    /* ignore */
+                }
+
+                // Back / forward buttons
+                window.addEventListener("popstate", () => {
+                    if (viewerOpen) hideViewer();
+                    showTab(tabFromHash(), { push: false });
+                });
+            })();
+        </script>
+    </body>
+</html>
